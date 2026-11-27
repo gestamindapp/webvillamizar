@@ -528,7 +528,7 @@ function movOut_(m) {
 // ================= Producción del día =================
 const HORA_TARDE = 15; // la tarde empieza a las 3:00 p. m.
 function diaRes_(all, iso, detalle) {
-  const r = { fecha: iso, prod: 0, gastos: 0, manana: 0, tarde: 0, nM: 0, nT: 0, formas: {}, ing: [], egr: [] };
+  const r = { fecha: iso, prod: 0, gastos: 0, manana: 0, tarde: 0, nM: 0, nT: 0, formas: {}, formasM: {}, formasT: {}, ing: [], egr: [] };
   all.forEach(function (m) {
     if (yes_(m.anulado) || !(m.fecha instanceof Date)) return;
     if (m.tipo !== 'ingreso' && m.tipo !== 'gasto' && m.tipo !== 'patologia') return;
@@ -536,8 +536,10 @@ function diaRes_(all, iso, detalle) {
     const monto = num_(m.monto), hora = Utilities.formatDate(m.fecha, TZ, 'HH:mm');
     if (m.tipo === 'ingreso') {
       r.prod += monto;
-      if (Number(hora.slice(0, 2)) < HORA_TARDE) { r.manana += monto; r.nM++; } else { r.tarde += monto; r.nT++; }
       const f = m.forma_pago || 'Sin forma';
+      const ft = Number(hora.slice(0, 2)) < HORA_TARDE ? r.formasM : r.formasT;
+      if (ft === r.formasM) { r.manana += monto; r.nM++; } else { r.tarde += monto; r.nT++; }
+      ft[f] = num_((ft[f] || 0) + monto);
       r.formas[f] = num_((r.formas[f] || 0) + monto);
       if (detalle) r.ing.push({ hora: hora, concepto: m.concepto, monto: monto, forma: m.forma_pago, usuario: m.usuario, paciente: m.paciente, bolsa: m.bolsa });
     } else {

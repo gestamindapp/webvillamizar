@@ -278,7 +278,11 @@ VIEWS.dia = async (iso) => {
   try { d = await api('dia', auth(), iso); } catch (e) { return fail(e); }
   if (S.view !== 'dia' || (S.param && S.param !== iso)) return;
   const hT = d.horaTarde > 12 ? (d.horaTarde - 12) + ' p. m.' : d.horaTarde + ' a. m.';
-  const formas = Object.keys(d.formas).sort((a, b) => d.formas[b] - d.formas[a]);
+  // Efectivo siempre primero y visible (aunque sea S/ 0); las demás de mayor a menor
+  const ordenF = o => ['Efectivo'].concat(Object.keys(o || {}).filter(f => f !== 'Efectivo').sort((a, b) => o[b] - o[a]));
+  const filasF = o => ordenF(o).map(f => `<div class="row" style="padding-left:26px"><span class="muted">${esc(f)}</span><span>${money((o || {})[f] || 0)}</span></div>`).join('');
+  const turno = (ic, nom, det, tot, n, o) => `<div class="card"><div class="row"><span><i class="ti ${ic}"></i> <b>${nom}</b> <span class="small muted">${det}</span></span><b>${money(tot)} <span class="muted small">· ${n}</span></b></div>
+    ${n ? filasF(o) : '<div class="row" style="padding-left:26px"><span class="muted">Efectivo</span><span>' + money(0) + '</span></div><p class="small muted" style="margin:6px 0 0 26px">Sin cobros en este turno.</p>'}</div>`;
   const fila = (x, signo) => `<div class="row"><div class="t"><p>${x.hora ? '<span class="muted">' + esc(x.hora) + '</span> · ' : ''}${esc(x.concepto)}</p>
     <p class="small muted">${esc(x.usuario || '')}${x.paciente ? ' · ' + esc(x.paciente) : ''}${x.forma ? ' · ' + esc(x.forma) : ''}${x.tipo === 'patologia' ? ' · Patología' : ''}${x.bolsa === 'procedimiento' ? ' · Procedimiento' : ''}</p></div>
     <b class="${signo === '+' ? 'g' : 'r'}">${signo} ${money(x.monto)}</b></div>`;
@@ -288,11 +292,12 @@ VIEWS.dia = async (iso) => {
     <div class="tile r"><p class="lb">Gastos</p><p class="mid r">${money(d.gastos)}</p></div></div>
     <div class="row" style="margin-top:4px"><b>Queda del día</b><b class="${d.queda >= 0 ? '' : 'r'}">${money(d.queda)}</b></div>
   </div>
-  <div class="card"><p class="lb">Por turno</p>
-    <div class="row"><span><i class="ti ti-sun"></i> Mañana (antes de las ${hT})</span><b>${money(d.manana)} <span class="muted small">· ${d.nM}</span></b></div>
-    <div class="row"><span><i class="ti ti-moon"></i> Tarde (desde las ${hT})</span><b>${money(d.tarde)} <span class="muted small">· ${d.nT}</span></b></div>
+  ${turno('ti-sun', 'Mañana', 'antes de las ' + hT, d.manana, d.nM, d.formasM)}
+  ${turno('ti-moon', 'Tarde', 'desde las ' + hT, d.tarde, d.nT, d.formasT)}
+  <div class="card"><p class="lb">Total del día por forma de pago</p>
+    ${ordenF(d.formas).map(f => `<div class="row"><span>${esc(f)}</span><span>${money(d.formas[f] || 0)}</span></div>`).join('')}
+    <div class="row" style="border-top:1px solid var(--bd2)"><b>Total general · ${d.n} ${d.n === 1 ? 'cobro' : 'cobros'}</b><b class="g">${money(d.prod)}</b></div>
   </div>
-  ${formas.length ? `<div class="card"><p class="lb">Por forma de pago</p>${formas.map(f => `<div class="row"><span>${esc(f)}</span><b>${money(d.formas[f])}</b></div>`).join('')}</div>` : ''}
   <div class="card"><p class="lb">Cobros (${d.ing.length})</p>${d.ing.length ? d.ing.map(x => fila(x, '+')).join('') : '<p class="small muted" style="margin:0">Sin cobros este día.</p>'}</div>
   <div class="card"><p class="lb">Gastos (${d.egr.length})</p>${d.egr.length ? d.egr.map(x => fila(x, '−')).join('') : '<p class="small muted" style="margin:0">Sin gastos este día.</p>'}</div>
   <p class="small muted center">No incluye registros anulados ni pagos por facturar.</p>`;
