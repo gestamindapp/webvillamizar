@@ -12,6 +12,8 @@
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="manifest" href="manifest.json">
 <style>
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:#F4F3EE}
+body.app #app{display:block}body.app .box{display:none}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#F4F3EE;color:#1f1e1b;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
 .box{max-width:360px;padding:24px}
 img{width:96px;height:96px;border-radius:22px}
@@ -20,6 +22,7 @@ p{color:#6b6a64;font-size:14px;line-height:1.5}
 </style>
 </head>
 <body>
+<iframe id="app" title="Finanzas del consultorio" allow="clipboard-write"></iframe>
 <div class="box">
   <img src="icon-192.png" alt="">
   <h1 style="font-size:20px;margin:14px 0 4px">Finanzas del consultorio</h1>
@@ -30,8 +33,24 @@ p{color:#6b6a64;font-size:14px;line-height:1.5}
 <script>
 var APP = 'https://script.google.com/macros/s/AKfycbwN8xkuvtgeftxkdjV3V78FYUqZKilAviwMkjSHyQgYDva8emNMsb3sQyaxwoNHjnVQWw/exec';
 document.getElementById('abrir').href = APP;
+// La app se abre dentro de esta página: así no aparece la franja de Google y
+// el "Recordarme" queda guardado aquí (el celular conserva los datos de esta página).
+var CLAVE = 'consultorio_sesion';
+window.addEventListener('message', function (e) {
+  if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin)) return;
+  var d = e.data || {};
+  if (d.app !== 'consultorio' || !d.id) return;
+  var r = { id: d.id };
+  try {
+    if (d.t === 'get') r.u = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+    else if (d.t === 'set') localStorage.setItem(CLAVE, JSON.stringify(d.u));
+    else if (d.t === 'clear') localStorage.removeItem(CLAVE);
+  } catch (x) { r.u = null; }
+  e.source.postMessage(r, e.origin);
+});
 if (location.search.indexOf('instalar') < 0) {
-  location.replace(APP);
+  document.body.className = 'app';
+  document.getElementById('app').src = APP;
 } else {
   // Mostrar instrucciones y dejar la dirección limpia para que el ícono guardado abra la app directo
   try { history.replaceState(null, '', location.pathname); } catch (e) {}
