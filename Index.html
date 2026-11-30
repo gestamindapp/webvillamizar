@@ -93,10 +93,29 @@ const msg = e => String((e && e.message) || e).replace(/^(Exception|Error|Script
 function api(fn, ...args) {
   return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
 }
+// Sesión recordada: si la app se abre dentro de danielvillamizar.com/consultorio, se guarda en esa página
+// (el celular la conserva); si se abre con el link directo de Google, se guarda aquí como antes.
+const PADRE = 'https://danielvillamizar.com';
+let enPagina = false;
+function padre(t, extra, espera) {
+  return new Promise(res => {
+    if (window.top === window) return res(null);
+    const id = Math.random().toString(36).slice(2);
+    const fin = v => { window.removeEventListener('message', h); clearTimeout(tm); res(v); };
+    const h = e => { if (e.origin === PADRE && e.data && e.data.id === id) fin(e.data); };
+    const tm = setTimeout(() => fin(null), espera || 800);
+    window.addEventListener('message', h);
+    try { window.top.postMessage(Object.assign({ app: 'consultorio', t, id }, extra || {}), PADRE); } catch (e) { fin(null); }
+  });
+}
 const store = {
-  get() { try { return JSON.parse(localStorage.getItem('consultorio_u') || 'null'); } catch (e) { return null; } },
-  set(v) { try { localStorage.setItem('consultorio_u', JSON.stringify(v)); } catch (e) {} },
-  clear() { try { localStorage.removeItem('consultorio_u'); } catch (e) {} }
+  async get() {
+    const r = await padre('get');
+    if (r) { enPagina = true; return r.u || null; }
+    try { return JSON.parse(localStorage.getItem('consultorio_u') || 'null'); } catch (e) { return null; }
+  },
+  set(v) { if (enPagina) padre('set', { u: v }); else try { localStorage.setItem('consultorio_u', JSON.stringify(v)); } catch (e) {} },
+  clear() { if (enPagina) padre('clear'); try { localStorage.removeItem('consultorio_u'); } catch (e) {} }
 };
 const lc = {
   get(k) { try { return JSON.parse(localStorage.getItem('consultorio_' + k) || 'null'); } catch (e) { return null; } },
@@ -136,13 +155,17 @@ async function refreshInit() { S.init = await api('init', auth()); lc.set('init_
 
 // ============ Inicio de sesión ============
 async function start() {
-  const saved = store.get();
+  const saved = await store.get();
   if (saved) {
     S.u = saved;
     const ci = lc.get('init_' + saved.id);
     if (ci) { S.init = ci; S.mes = ci.mes; showNav(); go('inicio'); return; }
     try { await refreshInit(); S.u.rol = S.init.user.rol; S.mes = S.init.mes; showNav(); go('inicio'); return; }
-    catch (e) { store.clear(); }
+    catch (e) {
+      // Solo se olvida la sesión si el PIN ya no es válido; un corte de internet no la borra
+      if (!/PIN|ingresar/i.test(msg(e))) { $('#app').innerHTML = `<p class="err">No se pudo conectar. Revisa tu internet.</p><button class="btn" onclick="start()">Reintentar</button>`; return; }
+      store.clear();
+    }
   }
   showLogin();
 }
@@ -843,7 +866,8 @@ VIEWS.mas = async () => {
   ${isAdmin() ? item('ti-arrows-exchange', 'Pasar dinero de procedimientos al consultorio', 'transfer()') : ''}
   ${item('ti-key', 'Cambiar mi PIN', 'cambiarPin()')}
   </div>
-  <button class="btn" onclick="salir()"><i class="ti ti-logout"></i> Cerrar sesión</button>`;
+  <button class="btn" onclick="salir()"><i class="ti ti-logout"></i> Salir de este celular</button>
+  <p class="small muted center" style="margin-top:-4px">Úsalo en un celular prestado o si cambia la asistente: la próxima vez pedirá el PIN.</p>`;
 };
 async function transfer() {
   let r; try { r = await api('resumen', auth(), S.init.mes); } catch (e) { return toast(msg(e), true); }
