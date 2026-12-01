@@ -18,6 +18,7 @@ const H = {
                    'precio_total', 'presupuesto_gastos', 'forma_cobro', 'nota', 'usuario', 'anulado', 'fecha_proc'],
   Pacientes:      ['num_doc', 'tipo_doc', 'nombres', 'apellidos', 'celular', 'actualizado'],
   Correcciones:   ['id', 'fecha', 'usuario', 'mov_id', 'detalle', 'motivo', 'estado'],
+  Historial:      ['id', 'fecha', 'usuario', 'accion', 'mov_id', 'detalle'],
   Ajustes:        ['ajuste', 'valor', 'nota'],
   Plantillas:     ['procedimiento', 'concepto', 'monto_sugerido', 'orden', 'activo'],
   Equivalencias:  ['codigo', 'servicio_id', 'precio_desde', 'descripcion']
@@ -28,7 +29,7 @@ const TEXTO = {
   Movimientos: ['id', 'mes', 'proc_id', 'pres_id', 'origen_id', 'ref'],
   Equivalencias: ['codigo', 'servicio_id'],
   Procedimientos: ['id', 'num_doc', 'celular', 'fecha_proc'], Pacientes: ['num_doc', 'celular'],
-  Correcciones: ['id', 'mov_id']
+  Correcciones: ['id', 'mov_id'], Historial: ['id', 'mov_id']
 };
 
 // ================= Web app =================
@@ -43,7 +44,13 @@ function doGet() {
 // ================= Utilidades =================
 function ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }
 function sh_(n) {
-  const s = ss_().getSheetByName(n);
+  let s = ss_().getSheetByName(n);
+  if (!s && n === 'Historial') {
+    s = ss_().insertSheet('Historial');
+    s.getRange(1, 1, 1, H.Historial.length).setValues([H.Historial]).setFontWeight('bold');
+    s.getRange('A:A').setNumberFormat('@'); s.getRange('E:E').setNumberFormat('@');
+    s.setFrozenRows(1);
+  }
   if (!s) throw new Error('Falta la hoja "' + n + '". Ejecuta instalar() en el editor.');
   return s;
 }
@@ -141,6 +148,26 @@ function fechaPago_(f) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) throw new Error('Revisa la fecha de pago.');
   if (f > hoyIso_()) throw new Error('La fecha de pago no puede ser futura.');
   return { iso: f, date: new Date(f + 'T12:00:00-05:00'), mes: f.slice(0, 7) };
+}
+// Fecha de un cobro: si es hoy guarda la hora real; si es otro día, el mediodía de ese día
+function fechaCobro_(f) {
+  const x = fechaPago_(f);
+  if (x.iso === hoyIso_()) x.date = new Date();
+  return x;
+}
+// Historial de cambios (quién y cuándo anuló o cambió una fecha)
+function hist_(u, accion, movId, detalle) {
+  add_('Historial', { id: id_(), fecha: new Date(), usuario: u.nombre, accion: accion, mov_id: String(movId || ''), detalle: detalle });
+}
+function histMap_() {
+  const out = {};
+  try {
+    if (!ss_().getSheetByName('Historial')) return out;
+    rows_('Historial').forEach(function (h) {
+      if (h.accion === 'Cambio de fecha') out[String(h.mov_id)] = 'Fecha cambiada por ' + h.usuario + ' el ' + fmt_(h.fecha, 'dd/MM HH:mm');
+    });
+  } catch (e) {}
+  return out;
 }
 function plantillas_() {
   const out = {};
@@ -286,6 +313,7 @@ function crearProcedimiento(a, d) {
   if (pres < 0) throw new Error('El presupuesto de gastos no puede ser negativo.');
   if (pago < 0 || pago > precio) throw new Error('El pago no puede ser mayor al precio total.');
   if (pago > 0) forma_(d.forma);
+  const fc = pago > 0 ? fechaCobro_(d.fecha_pago) : null;
   const fproc = fechaOk_(d.fecha_proc);
   const gastos = (d.gastos || []).filter(function (g) { return String(g.concepto || '').trim(); }).map(function (g) {
     const o = { concepto: String(g.concepto).trim(), monto: num_(g.monto), pagado: !!g.pagado };
@@ -306,7 +334,7 @@ function crearProcedimiento(a, d) {
       forma_cobro: d.forma_cobro === 'adelantos' ? 'Con adelantos' : 'Pago único',
       nota: d.nota || '', usuario: u.nombre, anulado: 'NO', fecha_proc: fproc }));
     if (pago > 0) {
-      add_('Movimientos', { id: id_(), fecha: now, mes: mesActual_(), usuario: u.nombre, tipo: 'ingreso',
+      add_('Movimientos', { id: id_(), fecha: fc.date, mes: fc.mes, usuario: u.nombre, tipo: 'ingreso',
         bolsa: 'procedimiento', concepto: tipoTxt + ' – ' + (pago >= precio ? 'pago completo' : 'adelanto'),
         monto: pago, forma_pago: d.forma, paciente: pac.nombres + ' ' + pac.apellidos, proc_id: id, anulado: 'NO' });
     }
@@ -330,7 +358,10 @@ function detalleProc(a, id) {
   const movs = rows_('Movimientos');
   const p = procs_(movs).find(function (x) { return x.id === String(id); });
   if (!p) throw new Error('Procedimiento no encontrado.');
-  p.movs = movs.filter(function (m) { return String(m.proc_id) === String(id); }).map(movOut_).reverse();
+  const hm = histMap_();
+  p.movs = movs.filter(function (m) { return String(m.proc_id) === String(id); }).map(function (m) {
+    const o = movOut_(m); o.cambio = hm[o.id] || ''; return o;
+  }).reverse();
   return p;
 }
 
@@ -424,11 +455,13 @@ function porFacturar(a) {
   }).reverse();
 }
 function anularProc(a, id) {
-  adm_(a);
+  const u = chk_(a);
   return lock_(function () {
     const p = rows_('Procedimientos').find(function (x) { return String(x.id) === String(id); });
     if (!p) throw new Error('Procedimiento no encontrado.');
+    if (yes_(p.anulado)) throw new Error('Este procedimiento ya estaba anulado.');
     set_('Procedimientos', p._row, { anulado: 'SI' });
+    hist_(u, 'Anuló procedimiento', id, p.tipo + ' · ' + (p.nombres + ' ' + p.apellidos).trim() + ' · S/ ' + num_(p.precio_total));
     rows_('Movimientos').forEach(function (m) { if (String(m.proc_id) === String(id)) set_('Movimientos', m._row, { anulado: 'SI' }); });
     return { ok: true };
   });
@@ -440,6 +473,7 @@ function registrarIngreso(a, d) {
   const monto = num_(d.monto);
   if (!(monto > 0)) throw new Error('Ingresa un monto mayor a 0.');
   forma_(d.forma);
+  const fc = d.proc_id ? fechaCobro_(d.fecha) : null;
   return lock_(function () {
     const now = new Date(), mes = mesActual_(), id = id_();
     const base = { fecha: now, mes: mes, usuario: u.nombre, forma_pago: d.forma, nota: d.nota || '', anulado: 'NO' };
@@ -447,7 +481,7 @@ function registrarIngreso(a, d) {
       const p = procs_().find(function (x) { return x.id === String(d.proc_id); });
       if (!p) throw new Error('Procedimiento no encontrado.');
       if (monto > p.saldo + 0.001) throw new Error('El monto supera el saldo pendiente (S/ ' + p.saldo + ').');
-      add_('Movimientos', Object.assign({}, base, { id: id, tipo: 'ingreso', bolsa: 'procedimiento',
+      add_('Movimientos', Object.assign({}, base, { id: id, fecha: fc.date, mes: fc.mes, tipo: 'ingreso', bolsa: 'procedimiento',
         concepto: p.tipo + ' – ' + (p.saldo - monto <= 0.001 ? 'pago final' : 'abono'), monto: monto,
         paciente: p.nombre, proc_id: p.id }));
       return { ok: true, neto: monto };
@@ -520,20 +554,38 @@ function transferir(a, monto, nota) {
 
 // ================= Movimientos, anular y correcciones =================
 function movOut_(m) {
-  return { id: String(m.id), fecha: fmt_(m.fecha, 'dd/MM HH:mm'), tipo: m.tipo, bolsa: m.bolsa, concepto: m.concepto,
+  const sinHora = m.bolsa === 'procedimiento' && m.tipo === 'ingreso' && fmt_(m.fecha, 'HH:mm') === '12:00';
+  return { id: String(m.id), fecha: fmt_(m.fecha, sinHora ? 'dd/MM' : 'dd/MM HH:mm'), fdia: fmt_(m.fecha, 'dd/MM/yyyy'),
+    fiso: m.fecha instanceof Date ? Utilities.formatDate(m.fecha, TZ, 'yyyy-MM-dd') : '', tipo: m.tipo, bolsa: m.bolsa, concepto: m.concepto,
     monto: num_(m.monto), forma: m.forma_pago, paciente: m.paciente, usuario: m.usuario, estado: m.estado,
     nota: m.nota, anulado: yes_(m.anulado), origen: String(m.origen_id || ''), proc_id: String(m.proc_id || ''),
     comprobante: m.comprobante || '' };
 }
 // ================= Producción del día =================
 const HORA_TARDE = 15; // la tarde empieza a las 3:00 p. m.
+// Producción = solo consultorio. Los procedimientos van aparte (r.proc). Nunca se suman.
 function diaRes_(all, iso, detalle) {
-  const r = { fecha: iso, prod: 0, gastos: 0, manana: 0, tarde: 0, nM: 0, nT: 0, formas: {}, formasM: {}, formasT: {}, ing: [], egr: [] };
+  const r = { fecha: iso, prod: 0, gastos: 0, manana: 0, tarde: 0, nM: 0, nT: 0, formas: {}, formasM: {}, formasT: {}, ing: [], egr: [],
+    proc: { cobrado: 0, gastos: 0, n: 0, formas: {}, ing: [], egr: [] } };
   all.forEach(function (m) {
     if (yes_(m.anulado) || !(m.fecha instanceof Date)) return;
     if (m.tipo !== 'ingreso' && m.tipo !== 'gasto' && m.tipo !== 'patologia') return;
     if (Utilities.formatDate(m.fecha, TZ, 'yyyy-MM-dd') !== iso) return;
     const monto = num_(m.monto), hora = Utilities.formatDate(m.fecha, TZ, 'HH:mm');
+    const hv = hora === '00:00' || hora === '12:00' && m.bolsa === 'procedimiento' ? '' : hora;
+    const it = { hora: hv, concepto: m.concepto, monto: monto, forma: m.forma_pago, usuario: m.usuario, paciente: m.paciente, tipo: m.tipo, bolsa: m.bolsa };
+    if (m.bolsa === 'procedimiento') {
+      if (m.tipo === 'ingreso') {
+        r.proc.cobrado += monto; r.proc.n++;
+        const f = m.forma_pago || 'Sin forma';
+        r.proc.formas[f] = num_((r.proc.formas[f] || 0) + monto);
+        if (detalle) r.proc.ing.push(it);
+      } else {
+        r.proc.gastos += monto;
+        if (detalle) r.proc.egr.push(it);
+      }
+      return;
+    }
     if (m.tipo === 'ingreso') {
       r.prod += monto;
       const f = m.forma_pago || 'Sin forma';
@@ -541,16 +593,17 @@ function diaRes_(all, iso, detalle) {
       if (ft === r.formasM) { r.manana += monto; r.nM++; } else { r.tarde += monto; r.nT++; }
       ft[f] = num_((ft[f] || 0) + monto);
       r.formas[f] = num_((r.formas[f] || 0) + monto);
-      if (detalle) r.ing.push({ hora: hora, concepto: m.concepto, monto: monto, forma: m.forma_pago, usuario: m.usuario, paciente: m.paciente, bolsa: m.bolsa });
+      if (detalle) r.ing.push(it);
     } else {
       r.gastos += monto;
-      if (detalle) r.egr.push({ hora: hora === '00:00' ? '' : hora, concepto: m.concepto, monto: monto, forma: m.forma_pago, usuario: m.usuario, tipo: m.tipo, bolsa: m.bolsa });
+      if (detalle) r.egr.push(it);
     }
   });
   r.prod = num_(r.prod); r.gastos = num_(r.gastos); r.manana = num_(r.manana); r.tarde = num_(r.tarde);
   r.queda = num_(r.prod - r.gastos); r.n = r.nM + r.nT;
+  r.proc.cobrado = num_(r.proc.cobrado); r.proc.gastos = num_(r.proc.gastos);
   const ord = function (x, y) { return x.hora < y.hora ? -1 : x.hora > y.hora ? 1 : 0; };
-  r.ing.sort(ord); r.egr.sort(ord);
+  r.ing.sort(ord); r.egr.sort(ord); r.proc.ing.sort(ord); r.proc.egr.sort(ord);
   return r;
 }
 function dia(a, iso) {
@@ -566,16 +619,21 @@ function dia(a, iso) {
 function movimientos(a, mes) {
   chk_(a);
   mes = mes || mesActual_();
-  return rows_('Movimientos').filter(function (m) { return mm_(m.mes) === mes; }).map(movOut_).reverse();
+  const hm = histMap_();
+  return rows_('Movimientos').filter(function (m) { return mm_(m.mes) === mes; }).map(function (m) {
+    const o = movOut_(m); o.cambio = hm[o.id] || ''; return o;
+  }).reverse();
 }
 function anular(a, id) {
-  adm_(a);
+  const u = chk_(a);
   return lock_(function () {
     let n = 0;
     const all = rows_('Movimientos');
+    const tgt = all.find(function (x) { return String(x.id) === String(id); });
+    if (!tgt) throw new Error('Registro no encontrado.');
+    if (yes_(tgt.anulado)) throw new Error('Este registro ya estaba anulado.');
     all.forEach(function (m) {
-      const tgt = all.find(function (x) { return String(x.id) === String(id); });
-      const mismoRef = tgt && tgt.ref && tgt.tipo === 'ingreso' && m.tipo === 'patologia' && String(m.ref) === String(tgt.ref);
+      const mismoRef = tgt.ref && tgt.tipo === 'ingreso' && m.tipo === 'patologia' && String(m.ref) === String(tgt.ref);
       if (String(m.id) === String(id) || String(m.origen_id) === String(id) || mismoRef) {
         set_('Movimientos', m._row, { anulado: 'SI' }); n++;
         if (String(m.id) === String(id) && m.tipo === 'gasto' && m.origen_id) {
@@ -584,36 +642,31 @@ function anular(a, id) {
         }
       }
     });
-    if (!n) throw new Error('Registro no encontrado.');
-    rows_('Correcciones').forEach(function (c) {
-      if (String(c.mov_id) === String(id) && c.estado === 'pendiente') set_('Correcciones', c._row, { estado: 'resuelta' });
-    });
+    hist_(u, 'Anuló registro', id, tgt.concepto + ' · S/ ' + num_(tgt.monto) + ' · ' + fmt_(tgt.fecha, 'dd/MM/yyyy') + (tgt.paciente ? ' · ' + tgt.paciente : ''));
     return { ok: true };
   });
 }
-function pedirCorreccion(a, id, motivo) {
+// Cambiar la fecha de pago de un cobro de procedimiento ya guardado (queda en el Historial)
+function cambiarFechaCobro(a, id, fecha) {
   const u = chk_(a);
-  motivo = String(motivo || '').trim();
-  if (!motivo) throw new Error('Escribe qué hay que corregir.');
-  const m = rows_('Movimientos').find(function (x) { return String(x.id) === String(id); });
-  if (!m) throw new Error('Registro no encontrado.');
-  add_('Correcciones', { id: id_(), fecha: new Date(), usuario: u.nombre, mov_id: String(id),
-    detalle: m.concepto + ' · S/ ' + num_(m.monto) + ' · ' + fmt_(m.fecha, 'dd/MM HH:mm'), motivo: motivo, estado: 'pendiente' });
-  return { ok: true };
+  const f = fechaPago_(fecha);
+  return lock_(function () {
+    const m = rows_('Movimientos').find(function (x) { return String(x.id) === String(id); });
+    if (!m || m.tipo !== 'ingreso' || m.bolsa !== 'procedimiento') throw new Error('Cobro de procedimiento no encontrado.');
+    if (yes_(m.anulado)) throw new Error('Este cobro está anulado.');
+    const antes = fmt_(m.fecha, 'dd/MM/yyyy');
+    if (Utilities.formatDate(m.fecha, TZ, 'yyyy-MM-dd') === f.iso) throw new Error('El cobro ya tiene esa fecha.');
+    set_('Movimientos', m._row, { fecha: f.date, mes: f.mes });
+    hist_(u, 'Cambio de fecha', id, m.concepto + ' · S/ ' + num_(m.monto) + ' · de ' + antes + ' a ' + fechaTxt_(f.iso));
+    return { ok: true };
+  });
 }
-function correcciones(a) {
+function historial(a) {
   adm_(a);
-  return rows_('Correcciones').filter(function (c) { return c.estado === 'pendiente'; }).map(function (c) {
-    return { id: String(c.id), fecha: fmt_(c.fecha, 'dd/MM HH:mm'), usuario: c.usuario, mov_id: String(c.mov_id), detalle: c.detalle, motivo: c.motivo };
-  }).reverse();
-}
-function resolverCorreccion(a, id, anularMov) {
-  adm_(a);
-  const c = rows_('Correcciones').find(function (x) { return String(x.id) === String(id); });
-  if (!c) throw new Error('Corrección no encontrada.');
-  if (anularMov) anular(a, c.mov_id);
-  set_('Correcciones', c._row, { estado: 'resuelta' });
-  return { ok: true };
+  if (!ss_().getSheetByName('Historial')) return [];
+  return rows_('Historial').slice(-300).reverse().map(function (h) {
+    return { fecha: fmt_(h.fecha, 'dd/MM/yyyy HH:mm'), usuario: h.usuario, accion: h.accion, detalle: h.detalle };
+  });
 }
 
 // ================= Importar caja de Medicloud =================

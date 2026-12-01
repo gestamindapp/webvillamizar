@@ -275,13 +275,20 @@ function pintarInicio(r, actualizando) {
 function tarjetaHoy(d) {
   if (!d || S.mes !== S.init.mes) return '';
   return `<div class="card tap" style="border:2px solid #85B7EB" onclick="go('dia')">
-    <div style="display:flex;justify-content:space-between;align-items:center"><p class="mid"><i class="ti ti-calendar-event"></i> Hoy · ${esc(nomDia(d.fecha, true))}</p><span class="small b">Ver detalle <i class="ti ti-chevron-right"></i></span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><p class="mid"><i class="ti ti-stethoscope"></i> Hoy · ${esc(nomDia(d.fecha, true))} · Consultorio</p><span class="small b">Ver detalle <i class="ti ti-chevron-right"></i></span></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px">
       <div class="tile g"><p class="lb">Producción</p><b class="g">${money(d.prod)}</b></div>
       <div class="tile r"><p class="lb">Gastos</p><b class="r">${money(d.gastos)}</b></div>
       <div class="tile"><p class="lb">Queda</p><b>${money(d.queda)}</b></div>
     </div>
-    <p class="small muted" style="margin:8px 0 0">${d.n ? d.n + (d.n === 1 ? ' cobro' : ' cobros') + ' · mañana ' + money(d.manana) + ' · tarde ' + money(d.tarde) : 'Aún no hay cobros hoy'}</p></div>`;
+    <p class="small muted" style="margin:8px 0 0">${d.n ? d.n + (d.n === 1 ? ' cobro' : ' cobros') + ' · mañana ' + money(d.manana) + ' · tarde ' + money(d.tarde) : 'Aún no hay cobros del consultorio hoy'}</p></div>
+  ${tarjetaProcHoy(d.proc)}`;
+}
+function tarjetaProcHoy(p) {
+  if (!p || !(p.n || p.gastos)) return '';
+  return `<div class="card tap" style="border:1.5px solid #AFA9EC;margin-top:-4px" onclick="go('dia')">
+    <div class="row" style="padding:0"><b style="color:var(--p)"><i class="ti ti-scissors"></i> Procedimientos hoy</b><b style="color:var(--p)">${money(p.cobrado)}</b></div>
+    <p class="small muted" style="margin:4px 0 0">${p.n} ${p.n === 1 ? 'cobro' : 'cobros'} · gastos pagados hoy ${money(p.gastos)}</p></div>`;
 }
 function isoDate(iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); }
 function nomDia(iso, corto) {
@@ -307,22 +314,31 @@ VIEWS.dia = async (iso) => {
   const turno = (ic, nom, det, tot, n, o) => `<div class="card"><div class="row"><span><i class="ti ${ic}"></i> <b>${nom}</b> <span class="small muted">${det}</span></span><b>${money(tot)} <span class="muted small">· ${n}</span></b></div>
     ${n ? filasF(o) : '<div class="row" style="padding-left:26px"><span class="muted">Efectivo</span><span>' + money(0) + '</span></div><p class="small muted" style="margin:6px 0 0 26px">Sin cobros en este turno.</p>'}</div>`;
   const fila = (x, signo) => `<div class="row"><div class="t"><p>${x.hora ? '<span class="muted">' + esc(x.hora) + '</span> · ' : ''}${esc(x.concepto)}</p>
-    <p class="small muted">${esc(x.usuario || '')}${x.paciente ? ' · ' + esc(x.paciente) : ''}${x.forma ? ' · ' + esc(x.forma) : ''}${x.tipo === 'patologia' ? ' · Patología' : ''}${x.bolsa === 'procedimiento' ? ' · Procedimiento' : ''}</p></div>
+    <p class="small muted">${esc(x.usuario || '')}${x.paciente ? ' · ' + esc(x.paciente) : ''}${x.forma ? ' · ' + esc(x.forma) : ''}${x.tipo === 'patologia' ? ' · Patología' : ''}</p></div>
     <b class="${signo === '+' ? 'g' : 'r'}">${signo} ${money(x.monto)}</b></div>`;
+  const pr = d.proc || { n: 0, ing: [], egr: [], cobrado: 0, gastos: 0 };
+  const bloqueProc = (pr.ing.length || pr.egr.length) ? `<div class="card" style="border:1.5px solid #AFA9EC">
+    <div class="row" style="padding-top:0"><b style="color:var(--p)"><i class="ti ti-scissors"></i> Procedimientos</b><b style="color:var(--p)">${money(pr.cobrado)}</b></div>
+    <p class="small muted" style="margin:0 0 6px">Va aparte: no se suma a la producción del consultorio.</p>
+    <p class="lb" style="margin-top:6px">Cobros (${pr.ing.length})</p>${pr.ing.length ? pr.ing.map(x => fila(x, '+')).join('') : '<p class="small muted" style="margin:0">Sin cobros de procedimientos este día.</p>'}
+    <p class="lb" style="margin-top:10px">Gastos pagados (${pr.egr.length}) · ${money(pr.gastos)}</p>${pr.egr.length ? pr.egr.map(x => fila(x, '−')).join('') : '<p class="small muted" style="margin:0">Sin gastos de procedimientos este día.</p>'}
+  </div>` : '';
   $('#app').innerHTML = cab + `
   <div class="card">
+    <p class="mid" style="margin:0 0 8px"><i class="ti ti-stethoscope"></i> Consultorio</p>
     <div class="grid2"><div class="tile g"><p class="lb">Producción</p><p class="mid g">${money(d.prod)}</p></div>
     <div class="tile r"><p class="lb">Gastos</p><p class="mid r">${money(d.gastos)}</p></div></div>
     <div class="row" style="margin-top:4px"><b>Queda del día</b><b class="${d.queda >= 0 ? '' : 'r'}">${money(d.queda)}</b></div>
   </div>
   ${turno('ti-sun', 'Mañana', 'antes de las ' + hT, d.manana, d.nM, d.formasM)}
   ${turno('ti-moon', 'Tarde', 'desde las ' + hT, d.tarde, d.nT, d.formasT)}
-  <div class="card"><p class="lb">Total del día por forma de pago</p>
+  <div class="card"><p class="lb">Consultorio · total del día por forma de pago</p>
     ${ordenF(d.formas).map(f => `<div class="row"><span>${esc(f)}</span><span>${money(d.formas[f] || 0)}</span></div>`).join('')}
     <div class="row" style="border-top:1px solid var(--bd2)"><b>Total general · ${d.n} ${d.n === 1 ? 'cobro' : 'cobros'}</b><b class="g">${money(d.prod)}</b></div>
   </div>
-  <div class="card"><p class="lb">Cobros (${d.ing.length})</p>${d.ing.length ? d.ing.map(x => fila(x, '+')).join('') : '<p class="small muted" style="margin:0">Sin cobros este día.</p>'}</div>
-  <div class="card"><p class="lb">Gastos (${d.egr.length})</p>${d.egr.length ? d.egr.map(x => fila(x, '−')).join('') : '<p class="small muted" style="margin:0">Sin gastos este día.</p>'}</div>
+  ${bloqueProc}
+  <div class="card"><p class="lb">Cobros del consultorio (${d.ing.length})</p>${d.ing.length ? d.ing.map(x => fila(x, '+')).join('') : '<p class="small muted" style="margin:0">Sin cobros este día.</p>'}</div>
+  <div class="card"><p class="lb">Gastos del consultorio (${d.egr.length})</p>${d.egr.length ? d.egr.map(x => fila(x, '−')).join('') : '<p class="small muted" style="margin:0">Sin gastos este día.</p>'}</div>
   <p class="small muted center">No incluye registros anulados ni pagos por facturar.</p>`;
 };
 function fail(e) { $('#app').innerHTML = `<p class="err">${esc(msg(e))}</p><button class="btn" onclick="go(S.view,S.param)">Reintentar</button>`; if (/PIN|ingresar/i.test(msg(e))) salir(); }
@@ -379,10 +395,12 @@ function regIngreso() {
       seg([{ t: 'No', on: !F.biopsia, fn: 'F.biopsia=false;vReg()' }, { t: 'Sí', on: F.biopsia, fn: 'F.biopsia=true;vReg()' }]);
   }
   h += `<p class="lb">Forma de pago</p>` + S.init.formas.map(f => chip(f, F.forma === f, `F.forma='${f}';vReg()`)).join('');
+  if (F.proc) h += `<p class="lb" style="margin-top:4px">Fecha de pago (el día en que la paciente pagó)</p>
+    <input type="date" max="${S.init.hoy}" value="${esc(F.fecha || S.init.hoy)}" onchange="F.fecha=this.value">`;
   if (F.item) h += `<p class="lb" style="margin-top:4px">Paciente (opcional)</p><input value="${esc(F.paciente)}" placeholder="Nombre o iniciales" oninput="F.paciente=this.value">`;
   h += `<div id="prev">${prevIngHTML()}</div>
     <p class="lb">Nota (opcional)</p><input value="${esc(F.nota)}" oninput="F.nota=this.value">
-    <p class="small muted"><i class="ti ti-clock"></i> Fecha, hora y usuario se guardan solos · ${esc(S.u.nombre)}</p>
+    <p class="small muted"><i class="ti ti-clock"></i> ${F.proc ? 'Cuenta en el día de la fecha de pago' : 'Fecha, hora y usuario se guardan solos'} · ${esc(S.u.nombre)}</p>
     ${F.err ? `<p class="err">${esc(F.err)}</p>` : ''}
     <button class="btn pri" ${busy ? 'disabled' : ''} onclick="guardarIngreso()">Guardar</button>`;
   return h;
@@ -421,10 +439,11 @@ async function guardarIngreso() {
   if (!(m > 0)) F.err = 'Ingresa un monto mayor a 0.';
   else if (!F.forma) F.err = 'Elige la forma de pago.';
   else if (F.proc && m > procById(F.proc).saldo) F.err = 'El monto supera el saldo pendiente.';
+  else if (F.proc && (F.fecha || S.init.hoy) > S.init.hoy) F.err = 'La fecha de pago no puede ser futura.';
   if (F.err) return vReg();
   busy = true; vReg();
   try {
-    const r = await api('registrarIngreso', auth(), { cat_id: F.item ? F.item.id : '', proc_id: F.proc, monto: m, forma: F.forma, paciente: F.paciente, biopsia: F.biopsia, nota: F.nota });
+    const r = await api('registrarIngreso', auth(), { cat_id: F.item ? F.item.id : '', proc_id: F.proc, monto: m, forma: F.forma, paciente: F.paciente, biopsia: F.biopsia, nota: F.nota, fecha: F.proc ? (F.fecha || S.init.hoy) : '' });
     busy = false; toast('Guardado · neto ' + money(r.neto));
     go('inicio');
   } catch (e) { busy = false; F.err = msg(e); vReg(); }
@@ -495,7 +514,7 @@ async function guardarGasto() {
 // ============ NUEVO PROCEDIMIENTO ============
 VIEWS.nuevoProc = () => {
   F = { modo: 'proc', cat_id: '', detalle: '', tipo_doc: 'DNI', num_doc: '', nombres: '', apellidos: '', celular: '', precio: '', presupuesto: '',
-    forma_cobro: 'unico', pago: '', forma: '', nota: '', err: '', conocida: false, fecha_proc: hoyISO(), gastos: [], formaG: '' };
+    forma_cobro: 'unico', pago: '', forma: '', nota: '', err: '', conocida: false, fecha_proc: hoyISO(), fecha_pago: hoyISO(), gastos: [], formaG: '' };
   vProc();
 };
 function filaG(concepto, monto, fija) { return { concepto: concepto || '', monto: monto === undefined || monto === null ? '' : monto, fija: !!fija, pagado: false, fecha: '', forma: '', edit: false, ctipo: '', cnum: '' }; }
@@ -554,9 +573,11 @@ function vProc() {
   <h2>Cobro a la paciente</h2>
   <p class="lb">Precio total *</p><input type="number" inputmode="decimal" value="${esc(F.precio)}" oninput="F.precio=this.value">
   ${seg([{ t: 'Pago único', on: F.forma_cobro === 'unico', fn: "F.forma_cobro='unico';vProc()" }, { t: 'Con adelantos', on: F.forma_cobro === 'adelantos', fn: "F.forma_cobro='adelantos';vProc()" }])}
-  <p class="lb">${F.forma_cobro === 'unico' ? 'Pago recibido hoy' : 'Adelanto recibido hoy'} (opcional)</p>
+  <p class="lb">${F.forma_cobro === 'unico' ? 'Pago recibido' : 'Adelanto recibido'} (opcional)</p>
   <input type="number" inputmode="decimal" value="${esc(F.pago)}" oninput="F.pago=this.value">
   <p class="lb">Forma de pago del cobro</p>${S.init.formas.map(f => chip(f, F.forma === f, `F.forma='${f}';vProc()`)).join('')}
+  <p class="lb" style="margin-top:4px">Fecha de pago (el día en que la paciente pagó)</p>
+  <input type="date" max="${S.init.hoy}" value="${esc(F.fecha_pago || S.init.hoy)}" onchange="F.fecha_pago=this.value">
   ${F.cat_id ? `<h2>Gastos del procedimiento</h2>
   <p class="small muted" style="margin-top:-4px">Escribe los montos. Marca "Pagado" lo que ya se pagó; lo demás queda pendiente.</p>
   <p class="lb">Forma de pago de los gastos marcados</p>${S.init.formas.map(f => chip(f, F.formaG === f, `F.formaG='${f}';vProc()`)).join('')}
@@ -587,6 +608,7 @@ function valPac() {
   if (!(Number(F.precio) > 0)) return 'Ingresa el precio total.';
   if (Number(F.pago) > Number(F.precio)) return 'El pago no puede ser mayor al precio total.';
   if (Number(F.pago) > 0 && !F.forma) return 'Elige la forma de pago del cobro.';
+  if (Number(F.pago) > 0 && (F.fecha_pago || S.init.hoy) > S.init.hoy) return 'La fecha de pago no puede ser futura.';
   for (const g of F.gastos) {
     if (g.pagado && !String(g.concepto).trim()) return 'Escribe el concepto de cada gasto marcado como pagado.';
     if (g.pagado && !(Number(g.monto) > 0)) return 'Escribe el monto de "' + g.concepto + '" para marcarlo como pagado.';
@@ -652,12 +674,16 @@ VIEWS.proc = async (id) => {
   <div class="grid2"><button class="btn rd" onclick="nuevoReg('gasto',{proc:'${p.id}',destino:'procedimiento'})"><i class="ti ti-minus"></i> Gasto</button>
   <button class="btn" onclick="nuevoReg('gasto',{proc:'${p.id}',destino:'procedimiento',bio:true})"><i class="ti ti-microscope"></i> Biopsia</button></div>
   ${p.saldo > 0 ? `<a class="btn" href="${wa(p.celular, 'Hola ' + p.nombre.split(' ')[0] + ', le saludamos del consultorio del Dr. Villamizar. Le recordamos su saldo pendiente de ' + money(p.saldo) + ' por ' + p.tipo + '.')}" target="_blank" style="text-decoration:none;color:#1f1e1b"><i class="ti ti-brand-whatsapp" style="color:#25D366"></i> Recordar saldo por WhatsApp</a>` : ''}
+  ${(() => { const cob = p.movs.filter(m => m.tipo === 'ingreso' && !m.anulado).reverse();
+    return cob.length ? `<h2>Cobros a la paciente</h2><div class="card" style="padding:4px 14px">${cob.map(m => `<div class="row"><div class="t"><p>${esc(m.fdia)} · ${esc(m.concepto.split(' – ').pop())}</p>
+      <p class="small muted">${esc(m.forma || '')} · registró ${esc(m.usuario)} · <span class="b tap" onclick="cambiarFechaCobro('${m.id}','${m.fiso}','${p.id}')">cambiar fecha</span>${m.cambio ? '<br>' + esc(m.cambio) : ''}</p></div>
+      <b class="g">${money(m.monto)}</b></div>`).join('')}</div>` : ''; })()}
   <h2>Pagos del procedimiento</h2>
   <div id="pend"></div>
   <button class="btn" onclick="anotarPF('${p.id}')"><i class="ti ti-plus"></i> Agregar concepto de gasto</button>
   <h2>Movimientos</h2><div class="card" style="padding:4px 14px">${p.movs.filter(m => m.tipo !== 'previsto').length ? p.movs.filter(m => m.tipo !== 'previsto').map(movRow).join('') : '<p class="small muted">Sin movimientos.</p>'}</div>
   ${p.nota ? `<p class="small muted">Nota: ${esc(p.nota)}</p>` : ''}
-  ${isAdmin() ? `<button class="btn" style="color:#A32D2D" onclick="confAnularProc('${p.id}')">Anular procedimiento</button>` : ''}`;
+  <button class="btn" style="color:#A32D2D" onclick="confAnularProc('${p.id}')">Anular procedimiento</button>`;
   P = { procId: p.id, formaG: '', err: '', rows: p.movs.filter(m => m.tipo === 'previsto' && m.estado === 'pendiente' && !m.anulado).reverse()
     .map(m => Object.assign(filaG(m.concepto, m.monto || '', true), { id: m.id, orig: m.monto })) };
   vPend();
@@ -689,6 +715,18 @@ async function guardarPend() {
     busy = false; toast(r.pagados ? r.pagados + (r.pagados === 1 ? ' pago registrado' : ' pagos registrados') : 'Montos actualizados');
     await refreshInit(); go('proc', P.procId);
   } catch (e) { busy = false; P.err = msg(e); vPend(); }
+}
+function cambiarFechaCobro(id, actual, procId) {
+  modal(`<h2>Fecha de pago del cobro</h2><p class="small muted">El día en que la paciente pagó. Queda en el historial quién la cambió y cuándo.</p>
+  <input type="date" id="fc" max="${S.init.hoy}" value="${esc(actual || hoyISO())}"><p class="err" id="fcerr"></p>
+  <button class="btn pri" onclick="doFechaCobro('${id}','${procId || ''}')">Guardar fecha</button><button class="btn" onclick="closeModal()">Cancelar</button>`);
+}
+async function doFechaCobro(id, procId) {
+  const f = $('#fc').value;
+  if (!f) return $('#fcerr').textContent = 'Elige la fecha.';
+  if (f > S.init.hoy) return $('#fcerr').textContent = 'La fecha de pago no puede ser futura.';
+  try { await api('cambiarFechaCobro', auth(), id, f); closeModal(); toast('Fecha de pago actualizada'); await refreshInit(); if (procId) go('proc', procId); else go(S.view, S.param); }
+  catch (e) { $('#fcerr').textContent = msg(e); }
 }
 function cambiarFecha(id, actual) {
   modal(`<h2>Fecha de la cirugía</h2><input type="date" id="fp" value="${esc(actual || hoyISO())}"><p class="err" id="fperr"></p>
@@ -769,7 +807,7 @@ function movRow(m) {
   return `<div class="row tap" onclick='verMov(${JSON.stringify(m).replace(/'/g, "&#39;")})'>
     <i class="ti ${t[2]}" style="font-size:20px;color:var(--tx2)"></i>
     <div class="t"><p class="${m.anulado ? 'strike' : ''}">${esc(m.concepto)}</p>
-    <p class="small muted">${esc(m.fecha)} · ${esc(m.usuario)}${m.paciente ? ' · ' + esc(m.paciente) : ''}${m.forma ? ' · ' + esc(m.forma) : ''}${m.comprobante ? ' · ' + esc(m.comprobante) : ''}${m.tipo === 'previsto' ? ' · ' + (m.estado === 'pendiente' ? 'pendiente' : 'facturado') : ''}</p></div>
+    <p class="small muted">${esc(m.fecha)} · ${esc(m.usuario)}${m.paciente ? ' · ' + esc(m.paciente) : ''}${m.forma ? ' · ' + esc(m.forma) : ''}${m.comprobante ? ' · ' + esc(m.comprobante) : ''}${m.tipo === 'previsto' ? ' · ' + (m.estado === 'pendiente' ? 'pendiente' : 'facturado') : ''}${m.cambio ? '<br>' + esc(m.cambio) : ''}</p></div>
     <b class="${m.anulado ? 'strike' : (signo === '+' ? 'g' : (signo === '~' ? 'a' : 'r'))}">${signo} ${money(m.monto)}</b></div>`;
 }
 VIEWS.movs = async (filtro) => {
@@ -781,7 +819,7 @@ VIEWS.movs = async (filtro) => {
   $('#app').innerHTML = mnav() + `<h1>Registros</h1>
   ${seg([{ t: 'Todos', on: filtro === 'todos', fn: "go('movs','todos')" }, { t: 'Ingresos', on: filtro === 'ing', fn: "go('movs','ing')" }, { t: 'Egresos', on: filtro === 'egr', fn: "go('movs','egr')" }])}
   <div class="card" style="padding:4px 14px">${l.length ? l.map(movRow).join('') : '<p class="small muted">Sin registros este mes.</p>'}</div>
-  <p class="small muted center">Toca un registro para ver el detalle${isAdmin() ? ' o anularlo' : ' o pedir una corrección'}.</p>`;
+  <p class="small muted center">Toca un registro para ver el detalle o anularlo.</p>`;
 };
 function verMov(m) {
   const t = TIPO[m.tipo] || [m.tipo, 'bd-n'];
@@ -792,19 +830,14 @@ function verMov(m) {
     <input id="cpn" style="flex:1" placeholder="Número" value="${esc(String(m.comprobante || '').replace(/^(Factura|Boleta|Recibo|Código de operación|Sin comprobante)\s*/, ''))}"></div>
     <button class="btn sm" onclick="doComp('${m.id}')">Guardar comprobante</button>` : ''}
   ${(!m.anulado && m.tipo === 'previsto' && m.estado === 'pendiente') ? `<button class="btn gr" onclick='regFactura(${JSON.stringify(m).replace(/'/g, "&#39;")})'>Registrar pago</button>` : ''}
-  ${m.anulado ? '<p class="err">Registro anulado</p>' : (m.origen && m.tipo === 'patologia' ? '<p class="small muted">Este descuento se creó solo. Para quitarlo, anula el ingreso que lo originó.</p>' : (isAdmin() ?
-    `<button class="btn rd" onclick="doAnular('${m.id}')">Anular registro</button><p class="small muted">Si fue un error, anúlalo y vuelve a registrarlo bien.</p>` :
-    `<p class="lb">¿Qué hay que corregir?</p><input id="motivo" placeholder="Ejemplo: el monto era S/ 200"><p class="err" id="merr"></p>
-     <button class="btn pri" onclick="doCorreccion('${m.id}')">Pedir corrección</button>`))}
+  ${m.cambio ? `<p class="small muted">${esc(m.cambio)}</p>` : ''}
+  ${(!m.anulado && m.tipo === 'ingreso' && m.bolsa === 'procedimiento') ? `<button class="btn" onclick="closeModal();cambiarFechaCobro('${m.id}','${m.fiso}','${S.view === 'proc' ? m.proc_id : ''}')"><i class="ti ti-calendar"></i> Cambiar fecha de pago</button>` : ''}
+  ${m.anulado ? '<p class="err">Registro anulado</p>' : (m.origen && m.tipo === 'patologia' ? '<p class="small muted">Este descuento se creó solo. Para quitarlo, anula el ingreso que lo originó.</p>' :
+    `<button class="btn rd" onclick="doAnular('${m.id}')">Anular registro</button><p class="small muted">Si fue un error, anúlalo y vuelve a registrarlo bien. Queda en el historial quién lo anuló.</p>`)}
   <button class="btn" onclick="closeModal()">Cerrar</button>`);
 }
 async function doComp(id) { try { await api('setComprobante', auth(), id, $('#cpt').value, $('#cpn').value); closeModal(); toast('Comprobante guardado'); go(S.view, S.param); } catch (e) { toast(msg(e), true); } }
 async function doAnular(id) { try { await api('anular', auth(), id); closeModal(); toast('Registro anulado'); await refreshInit(); go(S.view, S.param); } catch (e) { toast(msg(e), true); } }
-async function doCorreccion(id) {
-  const mo = $('#motivo').value.trim();
-  if (!mo) { $('#merr').textContent = 'Escribe qué hay que corregir.'; return; }
-  try { await api('pedirCorreccion', auth(), id, mo); closeModal(); toast('Corrección enviada al doctor'); } catch (e) { $('#merr').textContent = msg(e); }
-}
 
 // ============ PRESUPUESTO ============
 VIEWS.pres = async () => {
@@ -853,8 +886,6 @@ async function doPagarPat() {
 
 // ============ MÁS ============
 VIEWS.mas = async () => {
-  let nc = 0;
-  if (isAdmin()) { try { nc = (await api('correcciones', auth())).length; } catch (e) {} }
   const item = (ic, t, fn, extra) => `<div class="row tap" onclick="${fn}"><i class="ti ${ic}" style="font-size:22px"></i><span class="t">${t}</span>${extra || ''}<i class="ti ti-chevron-right muted"></i></div>`;
   $('#app').innerHTML = `<h1>Más</h1><p class="small muted" style="margin-top:-8px">${esc(S.u.nombre)} · ${isAdmin() ? 'Doctor (administrador)' : 'Asistente'}</p>
   <div class="card" style="padding:4px 14px">
@@ -862,7 +893,7 @@ VIEWS.mas = async () => {
   ${item('ti-microscope', 'Patología', "go('pat')")}
   ${item('ti-file-text', 'Informe PDF y Excel', "go('inf')")}
   ${item('ti-file-import', 'Importar caja de Medicloud', "go('imp')")}
-  ${isAdmin() ? item('ti-message-exclamation', 'Correcciones pedidas', "go('corr')", nc ? `<span class="badge bd-r">${nc}</span>` : '') : ''}
+  ${isAdmin() ? item('ti-history', 'Historial de cambios', "go('hist')") : ''}
   ${isAdmin() ? item('ti-arrows-exchange', 'Pasar dinero de procedimientos al consultorio', 'transfer()') : ''}
   ${item('ti-key', 'Cambiar mi PIN', 'cambiarPin()')}
   </div>
@@ -1012,19 +1043,17 @@ async function doImport() {
   } catch (e) { busy = false; vIM(); $('#ierr2').textContent = msg(e); }
 }
 
-// ============ CORRECCIONES ============
-VIEWS.corr = async () => {
+// ============ HISTORIAL DE CAMBIOS ============
+VIEWS.hist = async () => {
   loading();
   let l;
-  try { l = await api('correcciones', auth()); } catch (e) { return fail(e); }
-  $('#app').innerHTML = `<p class="small tap b" onclick="go('mas')"><i class="ti ti-arrow-left"></i> Más</p><h1>Correcciones pedidas</h1>
-  ${l.length ? l.map(c => `<div class="card"><p class="small muted" style="margin:0">${esc(c.fecha)} · ${esc(c.usuario)}</p>
-    <p style="margin:6px 0"><b>${esc(c.detalle)}</b></p><p style="margin:0 0 10px">“${esc(c.motivo)}”</p>
-    <button class="btn sm rd" onclick="resolver('${c.id}',true)">Anular registro</button><button class="btn sm" onclick="resolver('${c.id}',false)">Marcar resuelta</button></div>`).join('')
-    : '<p class="muted center">No hay correcciones pendientes.</p>'}
-  <p class="small muted center">Después de anular, vuelve a registrar el dato correcto.</p>`;
+  try { l = await api('historial', auth()); } catch (e) { return fail(e); }
+  $('#app').innerHTML = `<p class="small tap b" onclick="go('mas')"><i class="ti ti-arrow-left"></i> Más</p><h1>Historial de cambios</h1>
+  <p class="small muted" style="margin-top:-8px">Anulaciones y cambios de fecha: quién y cuándo.</p>
+  ${l.length ? `<div class="card" style="padding:4px 14px">${l.map(h => `<div class="row"><div class="t"><p><b>${esc(h.accion)}</b> · ${esc(h.usuario)}</p>
+    <p class="small muted">${esc(h.detalle)}<br>${esc(h.fecha)}</p></div></div>`).join('')}</div>`
+    : '<p class="muted center">Aún no hay cambios registrados.</p>'}`;
 };
-async function resolver(id, an) { try { await api('resolverCorreccion', auth(), id, an); toast(an ? 'Registro anulado' : 'Resuelta'); await refreshInit(); go('corr'); } catch (e) { toast(msg(e), true); } }
 
 // ============ INFORME ============
 VIEWS.inf = () => {
