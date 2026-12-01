@@ -757,9 +757,10 @@ function analizar_(tx) {
     o.pagos = pagos;
     o.lineas = (t.lineas || []).map(function (l) {
       const v = num_(l.valor);
-      const sid = equiv_(eq, l.codigo, v);
+      const gen0 = esGeneral_(eq, l.codigo);
+      const sid = gen0 ? '' : equiv_(eq, l.codigo, v);
       const c = sid ? catById[sid] : null;
-      const gen = !c && esGeneral_(eq, l.codigo);
+      const gen = gen0;
       return { codigo: String(l.codigo || '').trim().toUpperCase(), servicio: String(l.servicio || '').trim(), valor: v,
         nota: String(l.nota || '').trim(), general: gen,
         cat_id: c ? String(c.id) : '', cat_nombre: c ? c.servicio : '', proc: c ? c.tipo === 'procedimiento' : gen };
