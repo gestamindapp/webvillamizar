@@ -683,11 +683,42 @@ function equivalencias_() {
   Object.keys(out).forEach(function (k) { out[k].sort(function (a, b) { return b.desde - a.desde; }); });
   return out;
 }
+// Códigos generales de Medicloud: no dicen qué procedimiento fue; se elige en cada importación
+const CODIGOS_GENERALES = ['PRO'];
+function esGeneral_(eq, codigo) {
+  const k = String(codigo || '').trim().toUpperCase();
+  if (!k) return false;
+  if (CODIGOS_GENERALES.indexOf(k) >= 0) return true;
+  return (eq[k] || []).some(function (x) { return x.id === 'preguntar'; });
+}
+// Agregar un tipo de procedimiento nuevo (lo pueden hacer todos; queda en el Historial)
+function nuevoTipoProc(a, nombre) {
+  const u = chk_(a);
+  nombre = String(nombre || '').replace(/\s+/g, ' ').trim();
+  if (nombre.length < 3) throw new Error('Escribe el nombre del procedimiento.');
+  nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+  return lock_(function () {
+    const cat = rows_('Catalogo');
+    const norm = function (x) { return String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); };
+    const ya = cat.find(function (c) { return c.tipo === 'procedimiento' && norm(c.servicio) === norm(nombre); });
+    if (ya) {
+      if (!yes_(ya.activo)) set_('Catalogo', ya._row, { activo: 'SI' });
+      return { id: String(ya.id), servicio: ya.servicio, existia: true };
+    }
+    let n = 0;
+    cat.forEach(function (c) { const m = String(c.id).match(/^p(\d+)$/); if (m) n = Math.max(n, Number(m[1])); });
+    const id = 'p' + (n + 1);
+    add_('Catalogo', { id: id, categoria: 'Procedimientos', servicio: nombre, precio: 0, tipo: 'procedimiento', pap: 0,
+      biopsia_cu: 'NO', activo: 'SI', pide_detalle: 'NO' });
+    hist_(u, 'Agregó tipo de procedimiento', id, nombre);
+    return { id: id, servicio: nombre };
+  });
+}
 function equiv_(eq, codigo, valor) {
   const l = eq[String(codigo || '').trim().toUpperCase()];
   if (!l) return '';
   const e = l.find(function (x) { return valor >= x.desde; }) || l[l.length - 1];
-  return e.id;
+  return e.id === 'preguntar' ? '' : e.id;
 }
 function mcFecha_(f) {
   const m = String(f || '').match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2})/);
@@ -728,17 +759,20 @@ function analizar_(tx) {
       const v = num_(l.valor);
       const sid = equiv_(eq, l.codigo, v);
       const c = sid ? catById[sid] : null;
+      const gen = !c && esGeneral_(eq, l.codigo);
       return { codigo: String(l.codigo || '').trim().toUpperCase(), servicio: String(l.servicio || '').trim(), valor: v,
-        cat_id: c ? String(c.id) : '', cat_nombre: c ? c.servicio : '', proc: c ? c.tipo === 'procedimiento' : false };
+        nota: String(l.nota || '').trim(), general: gen,
+        cat_id: c ? String(c.id) : '', cat_nombre: c ? c.servicio : '', proc: c ? c.tipo === 'procedimiento' : gen };
     });
     if (ya[o.id]) o.estado = 'duplicado';
     else if (!f) o.estado = 'omitir';
     else if (String(t.estado || '').trim().toUpperCase() !== 'OK' || /pendiente/i.test(String(t.forma || '')) || !pagos.length) o.estado = 'omitir';
     else if (o.lineas.some(function (l) { return l.proc; })) {
       o.estado = 'procedimiento';
-      const lp = o.lineas.find(function (l) { return l.proc; });
-      o.procCat = lp.cat_id; o.procNombre = lp.cat_nombre;
-      const cand = procs.find(function (p) { return p.saldo > 0 && String(p.tipo).indexOf(lp.cat_nombre) === 0 && mismaPersona_(p.nombre, o.paciente); });
+      const lp = o.lineas.find(function (l) { return l.proc && !l.general; }) || o.lineas.find(function (l) { return l.proc; });
+      o.procCat = lp.cat_id; o.procNombre = lp.cat_nombre; o.general = !!lp.general; o.codigo = lp.codigo;
+      o.nota = o.lineas.map(function (l) { return l.nota; }).filter(String).join(' · ');
+      const cand = procs.find(function (p) { return p.saldo > 0 && (o.general || String(p.tipo).indexOf(lp.cat_nombre) === 0) && mismaPersona_(p.nombre, o.paciente); });
       o.sugerido = cand ? cand.id : '';
     }
     else if (!o.lineas.length || o.lineas.some(function (l) { return !l.cat_id; })) o.estado = 'emparejar';
@@ -778,11 +812,11 @@ function previaImport(a, tx) {
   if (!tx || !tx.length) throw new Error('El archivo no tiene cobros.');
   return analizar_(tx);
 }
-// decisiones: { equiv: {CODIGO: cat_id|'omitir'}, procs: {txId: proc_id|'omitir'} }
+// decisiones: { equiv: {CODIGO: cat_id|'omitir'|'preguntar'}, procs: {txId: proc_id|'crear'|'omitir'}, tipos: {txId: cat_id} (códigos generales) }
 function importarCaja(a, tx, decisiones) {
   const u = chk_(a);
   decisiones = decisiones || {};
-  const nuevas = decisiones.equiv || {}, procsDec = decisiones.procs || {};
+  const nuevas = decisiones.equiv || {}, procsDec = decisiones.procs || {}, tiposDec = decisiones.tipos || {};
   return lock_(function () {
     // guardar equivalencias nuevas
     const eqActual = equivalencias_();
@@ -797,6 +831,13 @@ function importarCaja(a, tx, decisiones) {
     const procs = procs_();
     const txById = {};
     (tx || []).forEach(function (t) { txById[String(t.id)] = t; });
+    // Revisar antes de guardar nada: cada código general que se va a crear necesita su tipo
+    an.forEach(function (o) {
+      if (o.estado === 'procedimiento' && o.general && procsDec[o.id] === 'crear') {
+        const tc = catById[String(tiposDec[o.id] || '')];
+        if (!tc || tc.tipo !== 'procedimiento') throw new Error('Elige qué procedimiento fue el cobro #' + o.id + ' (' + o.paciente + ').');
+      }
+    });
     let n = 0, total = 0, omit = 0, dup = 0;
     an.forEach(function (o) {
       if (o.estado === 'duplicado') { dup++; return; }
@@ -807,11 +848,14 @@ function importarCaja(a, tx, decisiones) {
       if (o.estado === 'procedimiento') {
         const pid = procsDec[o.id];
         let p = null;
-        if (pid === 'crear') p = crearDesdeMedicloud_(u, o, f, catById[o.procCat]);
+        if (pid === 'crear') {
+          p = crearDesdeMedicloud_(u, o, f, o.general ? catById[String(tiposDec[o.id] || '')] : catById[o.procCat]);
+          if (p) p.nuevo = true;
+        }
         else if (pid && pid !== 'omitir') p = procs.find(function (x) { return x.id === String(pid); });
         if (!p) { omit++; return; }
         o.pagos.forEach(function (pg) {
-          add_('Movimientos', Object.assign({}, base, { id: id_(), tipo: 'ingreso', bolsa: 'procedimiento', concepto: p.tipo + ' – abono',
+          add_('Movimientos', Object.assign({}, base, { id: id_(), tipo: 'ingreso', bolsa: 'procedimiento', concepto: p.tipo + ' – ' + (p.nuevo ? 'pago completo' : 'abono'),
             monto: pg.monto, forma_pago: pg.forma, paciente: p.nombre, proc_id: p.id, nota: 'Medicloud #' + o.id }));
           total += pg.monto;
         });

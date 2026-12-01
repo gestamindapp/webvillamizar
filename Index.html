@@ -518,6 +518,26 @@ VIEWS.nuevoProc = () => {
   vProc();
 };
 function filaG(concepto, monto, fija) { return { concepto: concepto || '', monto: monto === undefined || monto === null ? '' : monto, fija: !!fija, pagado: false, fecha: '', forma: '', edit: false, ctipo: '', cnum: '' }; }
+function chipOtro(fn) { return `<span class="chip" style="border-style:dashed;color:var(--b)" onclick="${fn}"><i class="ti ti-plus"></i> Otro</span>`; }
+// Agregar un tipo de procedimiento nuevo (desde Nuevo procedimiento o desde la importación)
+function otroTipo(dest, txId) {
+  modal(`<h2>Nuevo tipo de procedimiento</h2><p class="lb">Nombre</p><input id="ntp" placeholder="Termocoagulación">
+  <p class="small muted">Queda en la lista para las próximas veces. El precio se pone en cada procedimiento.</p><p class="err" id="ntperr"></p>
+  <button class="btn pri" id="ntpb" onclick="doOtroTipo('${dest}','${txId || ''}')">Agregar y elegir</button><button class="btn" onclick="closeModal()">Cancelar</button>`);
+  setTimeout(() => { const el = $('#ntp'); if (el) el.focus(); }, 50);
+}
+async function doOtroTipo(dest, txId) {
+  const n = $('#ntp').value.trim();
+  if (n.length < 3) return $('#ntperr').textContent = 'Escribe el nombre del procedimiento.';
+  $('#ntpb').disabled = true;
+  try {
+    const r = await api('nuevoTipoProc', auth(), n);
+    await refreshInit();
+    closeModal(); toast(r.existia ? 'Ya existía: ' + r.servicio : 'Agregado: ' + r.servicio);
+    if (dest === 'proc') selTipo(r.id);
+    else { IM.tipos[txId] = r.id; vIM(); }
+  } catch (e) { $('#ntpb').disabled = false; $('#ntperr').textContent = msg(e); }
+}
 function selTipo(id) {
   F.cat_id = id;
   const c = S.init.cat.find(x => x.id === id);
@@ -557,7 +577,7 @@ function vProc() {
   const tc = S.init.cat.find(c => c.id === F.cat_id);
   const reglas = { DNI: '8 dígitos', CE: '9 caracteres o más', PAS: 'letras y números' };
   $('#app').innerHTML = `<h1>Nuevo procedimiento</h1>
-  <p class="lb">Tipo</p>${tipos.map(t => chip(t.servicio, F.cat_id === t.id, `selTipo('${t.id}')`)).join('')}
+  <p class="lb">Tipo</p>${tipos.map(t => chip(t.servicio, F.cat_id === t.id, `selTipo('${t.id}')`)).join('')}${chipOtro("otroTipo('proc')")}
   ${tc && tc.detalle ? `<p class="lb" style="margin-top:6px">Especificar ${/cirug/i.test(tc.servicio) ? 'cirugía' : 'procedimiento'} *</p><input value="${esc(F.detalle)}" placeholder="${/cirug/i.test(tc.servicio) ? 'Histerectomía total' : 'Labioplastia'}" oninput="F.detalle=this.value">` : ''}
   <h2>Paciente</h2>
   <p class="lb">Tipo de documento *</p>
@@ -968,23 +988,36 @@ async function leerMC(file) {
     if (!R || !D) throw new Error('Este archivo no parece una exportación de caja de Medicloud. Debe tener las hojas "Resumen de caja" y "Detalle de servicios".');
     const res = XLSX.utils.sheet_to_json(R, { defval: '', raw: true }), det = XLSX.utils.sheet_to_json(D, { defval: '', raw: true });
     const lin = {};
-    det.forEach(d => { const k = String(d['ID transacción']); (lin[k] = lin[k] || []).push({ codigo: d['Código'], servicio: d['Servicio / Producto'], valor: d['Valor'] }); });
+    det.forEach(d => { const k = String(d['ID transacción']); (lin[k] = lin[k] || []).push({ codigo: d['Código'], servicio: d['Servicio / Producto'], valor: d['Valor'], nota: d['Notas del renglón'] || '' }); });
     const tx = res.filter(r => String(r['ID transacción']).trim()).map(r => ({ id: String(r['ID transacción']).trim(), fecha: serialAFecha(r['Fecha']),
       paciente: r['Paciente / Cliente'], estado: r['Estado'], forma: r['Forma de pago'], total: r['Total pagado'],
       pagos: { 'Efectivo': r['Efectivo'], 'Cheque': r['Cheque'], 'Tarjeta': r['Tarjeta'], 'Depósito': r['Depósito'], 'Transferencia': r['Transferencia'], 'Seguro/Med': r['Seguro/Med'] },
       lineas: lin[String(r['ID transacción']).trim()] || [] }));
     if (!tx.length) throw new Error('El archivo no tiene cobros.');
     const an = await api('previaImport', auth(), tx);
-    IM = { tx, an, equiv: {}, procs: {}, nombre: file.name };
+    IM = { tx, an, equiv: {}, procs: {}, tipos: {}, nombre: file.name };
     vIM();
   } catch (e) { $('#iprev').innerHTML = ''; $('#ierr').textContent = msg(e); }
 }
 function imEst(o) {
   if (o.estado !== 'emparejar') return o.estado;
   const map = o.lineas.map(l => l.cat_id || IM.equiv[l.codigo] || '');
+  const ip = map.indexOf('preguntar');
+  if (ip >= 0) {
+    o.general = true; o.procCat = ''; o.procNombre = ''; o.codigo = o.lineas[ip].codigo;
+    o.nota = o.lineas.map(l => l.nota).filter(Boolean).join(' · ');
+    if (o.sugerido === undefined) { const c = S.init.procs.find(p => p.saldo > 0 && mismaPac(p.nombre, o.paciente)); o.sugerido = c ? c.id : ''; }
+    return 'procedimiento';
+  }
   const lp = map.find(id => id && id !== 'omitir' && (S.init.cat.find(c => c.id === id) || {}).tipo === 'procedimiento');
   if (lp) { const c = S.init.cat.find(x => x.id === lp); o.procCat = lp; o.procNombre = c.servicio; return 'procedimiento'; }
   return 'emparejar';
+}
+function mismaPac(a, b) {
+  const t = x => norm(String(x || '')).replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+  const ta = t(a), tb = t(b);
+  if (!ta.length || !tb.length) return false;
+  return ta.filter(w => tb.includes(w)).length >= Math.min(2, ta.length, tb.length);
 }
 function imCalc() {
   let n = 0, t = 0;
@@ -994,7 +1027,7 @@ function imCalc() {
     if (e === 'procedimiento' && IM.procs[o.id] === undefined) IM.procs[o.id] = o.sugerido || 'crear';
     if (e === 'listo') ok = true;
     else if (e === 'emparejar') ok = o.lineas.every(l => l.cat_id || (IM.equiv[l.codigo] && IM.equiv[l.codigo] !== 'omitir')) && o.lineas.length > 0;
-    else if (e === 'procedimiento') ok = IM.procs[o.id] && IM.procs[o.id] !== 'omitir';
+    else if (e === 'procedimiento') ok = IM.procs[o.id] && IM.procs[o.id] !== 'omitir' && !(o.general && IM.procs[o.id] === 'crear' && !IM.tipos[o.id]);
     o._ok = ok; if (ok) { n++; t += o.pagos.reduce((s, p) => s + p.monto, 0); }
   });
   return { n, t };
@@ -1011,22 +1044,28 @@ function vIM() {
   <div class="grid2"><div class="tile g"><p class="lb">Listos</p><b class="g">${cnt('listo')}</b></div><div class="tile"><p class="lb">Por emparejar</p><b class="a">${cnt('emparejar')}</b></div>
   <div class="tile"><p class="lb">Procedimientos</p><b>${cnt('procedimiento')}</b></div><div class="tile"><p class="lb">Ya importados / se omiten</p><b class="muted">${cnt('duplicado')} / ${cnt('omitir')}</b></div></div></div>
   ${Object.keys(cods).length ? `<h2>Emparejar códigos (una sola vez)</h2><div class="card">${Object.keys(cods).map(k => `<p style="margin:0 0 4px"><b>${esc(k)}</b> · ${esc(cods[k].servicio)} <span class="muted small">(${cods[k].n})</span></p>
-    <select onchange="IM.equiv['${esc(k)}']=this.value;vIM()"><option value="">Elegir servicio…</option><option value="omitir" ${IM.equiv[k] === 'omitir' ? 'selected' : ''}>No importar</option>
+    <select onchange="IM.equiv['${esc(k)}']=this.value;vIM()"><option value="">Elegir servicio…</option><option value="omitir" ${IM.equiv[k] === 'omitir' ? 'selected' : ''}>No importar</option><option value="preguntar" ${IM.equiv[k] === 'preguntar' ? 'selected' : ''}>Código general de procedimientos: preguntar cada vez</option>
     <optgroup label="Servicios">${serv.map(s => `<option value="${s.id}" ${IM.equiv[k] === s.id ? 'selected' : ''}>${esc(s.servicio)}</option>`).join('')}</optgroup>
     <optgroup label="Procedimientos">${S.init.cat.filter(x => x.tipo === 'procedimiento').map(s => `<option value="${s.id}" ${IM.equiv[k] === s.id ? 'selected' : ''}>${esc(s.servicio)}</option>`).join('')}</optgroup></select>`).join('')}
     <p class="small muted" style="margin:0">La app recordará estos emparejamientos para las próximas importaciones.</p></div>` : ''}
   ${cnt('procedimiento') ? `<h2>Cobros de procedimientos</h2>${IM.an.filter(o => imEst(o) === 'procedimiento').map(o => {
     const dec = IM.procs[o.id];
-    const mismos = procsSel.filter(p => String(p.tipo).indexOf(o.procNombre || '') === 0);
+    const tg = o.general ? S.init.cat.find(c => c.id === IM.tipos[o.id]) : null;
+    const nomTipo = o.general ? (tg ? tg.servicio : '') : (o.procNombre || '');
+    const mismos = nomTipo ? procsSel.filter(p => String(p.tipo).indexOf(nomTipo) === 0) : [];
     const opt = (v, t, d) => `<label class="row" style="cursor:pointer;align-items:flex-start;border:1px solid ${dec === v ? '#85B7EB' : 'var(--bd)'};background:${dec === v ? 'var(--bbg)' : '#fff'};border-radius:10px;padding:8px;margin-bottom:6px">
       <input type="radio" name="pr${o.id}" style="width:auto;margin:3px 0 0" ${dec === v ? 'checked' : ''} onchange="IM.procs['${o.id}']='${v}';vIM()"><span class="t"><b>${t}</b><br><span class="small muted">${d}</span></span></label>`;
-    return `<div class="card"><p style="margin:0 0 8px">${esc(o.fechaTxt)} · <b>${esc(o.procNombre || '')}</b> · ${money(o.total)} · ${esc(o.pagos.map(p => p.forma).join(' + '))}<br><span class="small muted">${esc(o.paciente)}</span></p>
+    const elegir = o.general ? (tg ? `<p class="small muted" style="margin:-4px 0 8px">Código ${esc(o.codigo || '')} · <span class="b tap" onclick="delete IM.tipos['${o.id}'];vIM()">cambiar tipo</span></p>`
+      : `<p class="lb">¿Qué procedimiento fue?</p>${S.init.cat.filter(c => c.tipo === 'procedimiento').map(c => chip(c.servicio, false, `IM.tipos['${o.id}']='${c.id}';vIM()`)).join('')}${chipOtro(`otroTipo('imp','${o.id}')`)}
+        <p class="small a" style="margin:2px 0 8px">Elige el tipo para poder crearlo${o.sugerido ? ', o abona al procedimiento encontrado' : ''}.</p>`) : '';
+    return `<div class="card"><p style="margin:0 0 8px">${esc(o.fechaTxt)} · <b>${esc(nomTipo || ('Código ' + (o.codigo || '')))}</b> · ${money(o.total)} · ${esc(o.pagos.map(p => p.forma).join(' + '))}<br><span class="small muted">${esc(o.paciente)}${o.general ? ' · Medicloud dice: "' + esc(o.lineas.map(l => l.servicio).join(', ')) + '"' : ''}</span>${o.nota ? `<br><span class="small"><i class="ti ti-note"></i> Nota en Medicloud: <b>${esc(o.nota)}</b></span>` : ''}</p>
+      ${elegir}
       ${o.sugerido ? opt(o.sugerido, 'Abonar al procedimiento encontrado', esc((procsSel.find(p => p.id === o.sugerido) || S.init.procs.find(p => p.id === o.sugerido) || {}).tipo || '') + ' · ' + esc((S.init.procs.find(p => p.id === o.sugerido) || {}).nombre || '') + ' (misma paciente)') : ''}
-      ${opt('crear', 'Crear procedimiento aquí', esc(o.procNombre || '') + ' · precio ' + money(o.total) + ' · pago registrado · gastos de su plantilla como pendientes · DNI y celular por completar')}
-      ${mismos.filter(p => p.id !== o.sugerido).length ? `<select style="margin:0 0 6px" onchange="if(this.value){IM.procs['${o.id}']=this.value;vIM()}"><option value="">Abonar a otro ${esc(o.procNombre || 'procedimiento')}…</option>${mismos.filter(p => p.id !== o.sugerido).map(p => `<option value="${p.id}" ${dec === p.id ? 'selected' : ''}>${esc(p.nombre)}${p.saldo ? ' · saldo ' + money(p.saldo) : ''}</option>`).join('')}</select>` : ''}
+      ${nomTipo ? opt('crear', 'Crear procedimiento aquí', esc(nomTipo) + ' · precio ' + money(o.total) + ' · pago registrado · gastos de su plantilla como pendientes · DNI y celular por completar') : ''}
+      ${mismos.filter(p => p.id !== o.sugerido).length ? `<select style="margin:0 0 6px" onchange="if(this.value){IM.procs['${o.id}']=this.value;vIM()}"><option value="">Abonar a otro ${esc(nomTipo || 'procedimiento')}…</option>${mismos.filter(p => p.id !== o.sugerido).map(p => `<option value="${p.id}" ${dec === p.id ? 'selected' : ''}>${esc(p.nombre)}${p.saldo ? ' · saldo ' + money(p.saldo) : ''}</option>`).join('')}</select>` : ''}
       ${opt('omitir', 'No importar', 'Ya lo registré a mano')}</div>`;
   }).join('')}` : ''}
-  <h2>Vista previa</h2><div class="card" style="padding:4px 14px">${IM.an.map(o => `<div class="row"><div class="t"><p>${esc(o.lineas.map(l => l.cat_nombre || IM.equiv[l.codigo] && (S.init.cat.find(s => s.id === IM.equiv[l.codigo]) || {}).servicio || l.servicio).join(', ') || '—')}</p>
+  <h2>Vista previa</h2><div class="card" style="padding:4px 14px">${IM.an.map(o => `<div class="row"><div class="t"><p>${esc(o.lineas.map(l => (l.general || IM.equiv[l.codigo] === 'preguntar') && IM.tipos[o.id] && (S.init.cat.find(c => c.id === IM.tipos[o.id]) || {}).servicio || l.cat_nombre || IM.equiv[l.codigo] && (S.init.cat.find(s => s.id === IM.equiv[l.codigo]) || {}).servicio || l.servicio).join(', ') || '—')}</p>
     <p class="small muted">${esc(o.fechaTxt)} · ${esc(o.pagos.map(p => p.forma).join(' + ') || '—')} · #${esc(o.id)}</p></div>
     <div style="text-align:right"><b class="${o._ok ? '' : 'muted'}">${money(o.total)}</b><br><span class="badge ${badge[imEst(o)][1]}">${badge[imEst(o)][0]}</span></div></div>`).join('')}</div>
   <p class="err" id="ierr2"></p>
@@ -1036,7 +1075,7 @@ async function doImport() {
   if (busy) return;
   busy = true; vIM();
   try {
-    const r = await api('importarCaja', auth(), IM.tx, { equiv: IM.equiv, procs: IM.procs });
+    const r = await api('importarCaja', auth(), IM.tx, { equiv: IM.equiv, procs: IM.procs, tipos: IM.tipos });
     busy = false;
     toast(r.importados + ' cobros importados · ' + money(r.total));
     go('inicio');
