@@ -78,7 +78,7 @@ a{color:var(--b)}
 <script>
 // ============ Estado y utilidades ============
 const S = { u: null, init: null, mes: null, view: 'inicio', param: null };
-let F = {};          // formulario actual
+let F = {};
 let busy = false;
 
 const $ = s => document.querySelector(s);
@@ -95,7 +95,7 @@ function api(fn, ...args) {
 }
 // Sesión recordada: si la app se abre dentro de danielvillamizar.com/consultorio, se guarda en esa página
 // (el celular la conserva); si se abre con el link directo de Google, se guarda aquí como antes.
-const PADRE = 'https://danielvillamizar.com';
+const PADRE = 'https:\/\/danielvillamizar.com';
 let enPagina = false;
 function padre(t, extra, espera) {
   return new Promise(res => {
@@ -145,7 +145,7 @@ function colorPct(p) { return p >= 100 ? '#E24B4A' : p >= 80 ? '#BA7517' : '#639
 function wa(cel, texto) {
   let n = String(cel || '').replace(/[^\d+]/g, '');
   n = n.charAt(0) === '+' ? n.slice(1) : '51' + n;
-  return 'https://wa.me/' + n + '?text=' + encodeURIComponent(texto || '');
+  return 'https:\/\/wa.me/' + n + '?text=' + encodeURIComponent(texto || '');
 }
 function chip(txt, on, fn) { return `<span class="chip ${on ? 'on' : ''}" onclick="${fn}">${esc(txt)}</span>`; }
 function seg(opts, cls) {
@@ -961,7 +961,7 @@ function cargarXLSX() {
   return new Promise((res, rej) => {
     if (window.XLSX) return res();
     const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+    s.src = 'https:\/\/cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
     s.onload = () => res(); s.onerror = () => rej(new Error('No se pudo cargar el lector de Excel. Revisa tu conexión.'));
     document.head.appendChild(s);
   });
