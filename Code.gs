@@ -181,7 +181,9 @@ function plantillas_() {
   } catch (e) {}
   return out;
 }
-function fechaTxt_(f) { f = mm_(f); return /^\d{4}-\d{2}-\d{2}/.test(f) ? f.slice(8, 10) + '/' + f.slice(5, 7) + '/' + f.slice(0, 4) : ''; }
+// Fecha del procedimiento: la hoja a veces la guarda como fecha (no texto); se lee siempre como yyyy-MM-dd
+function isoDia_(v) { return (v instanceof Date) ? Utilities.formatDate(v, TZ, 'yyyy-MM-dd') : String(v || '').trim(); }
+function fechaTxt_(f) { f = isoDia_(f); return /^\d{4}-\d{2}-\d{2}/.test(f) ? f.slice(8, 10) + '/' + f.slice(5, 7) + '/' + f.slice(0, 4) : ''; }
 function forma_(f) { if (FORMAS.indexOf(f) < 0) throw new Error('Elige la forma de pago.'); return f; }
 
 // ================= Acceso con PIN =================
@@ -267,7 +269,7 @@ function procs_(movs) {
       forma_cobro: p.forma_cobro, nota: p.nota, cobrado: cobrado, gastos: num_(gastos + patologia),
       patologia: patologia, porFacturar: porFacturar, saldo: Math.max(0, num_(precio - cobrado)), ganancia: num_(cobrado - gastos - patologia),
       gananciaEst: num_(precio - gastos - patologia - porFacturar), pendientes: pend.length, faltanDatos: !String(p.num_doc || '').trim(),
-      nombres: p.nombres, apellidos: p.apellidos, fecha_proc: fechaTxt_(p.fecha_proc), fecha_proc_iso: mm_(p.fecha_proc).slice(0, 10) };
+      nombres: p.nombres, apellidos: p.apellidos, fecha_proc: fechaTxt_(p.fecha_proc), fecha_proc_iso: isoDia_(p.fecha_proc).slice(0, 10) };
   }).reverse();
 }
 

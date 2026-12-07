@@ -282,7 +282,15 @@ function tarjetaHoy(d) {
       <div class="tile"><p class="lb">Queda</p><b>${money(d.queda)}</b></div>
     </div>
     <p class="small muted" style="margin:8px 0 0">${d.n ? d.n + (d.n === 1 ? ' cobro' : ' cobros') + ' · mañana ' + money(d.manana) + ' · tarde ' + money(d.tarde) : 'Aún no hay cobros del consultorio hoy'}</p></div>
-  ${tarjetaProcHoy(d.proc)}`;
+  ${tarjetaProcHoy(d.proc)}${avisoOtraFecha()}`;
+}
+// Procedimientos registrados hoy con fecha de otro día: avisa dónde quedaron
+function avisoOtraFecha() {
+  const hoy = S.init.hoy, hoyTxt = hoy.slice(8, 10) + '/' + hoy.slice(5, 7) + '/' + hoy.slice(0, 4);
+  const l = (S.init.procs || []).filter(p => p.fecha === hoyTxt && p.fecha_proc_iso && p.fecha_proc_iso.length === 10 && p.fecha_proc_iso !== hoy);
+  if (!l.length) return '';
+  return `<div class="card" style="background:#E6F1FB;margin-top:-4px">${l.map(p => `<div class="row tap" style="padding:3px 0" onclick="go('dia','${p.fecha_proc_iso}')">
+    <span class="small t"><i class="ti ti-info-circle b"></i> Registrado hoy con fecha ${ddmm(p.fecha_proc_iso)}: ${esc(p.tipo)} · ${esc(p.nombre)}</span><span class="small b" style="white-space:nowrap">ver día ${ddmm(p.fecha_proc_iso).slice(0, 2)} <i class="ti ti-chevron-right"></i></span></div>`).join('')}</div>`;
 }
 function tarjetaProcHoy(p) {
   if (!p || !(p.n || p.gastos)) return '';
