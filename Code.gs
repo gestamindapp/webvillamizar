@@ -187,7 +187,7 @@ function fechaTxt_(f) { f = isoDia_(f); return /^\d{4}-\d{2}-\d{2}/.test(f) ? f.
 function forma_(f) { if (FORMAS.indexOf(f) < 0) throw new Error('Elige la forma de pago.'); return f; }
 
 // ================= Acceso con PIN =================
-function usuarios() {
+function usuariosRaw_() {
   return rows_('Usuarios')
     .filter(function (u) { return String(u.activo).toUpperCase() !== 'NO'; })
     .map(function (u) { return { id: String(u.id), nombre: u.nombre }; });
@@ -224,7 +224,7 @@ function login(id, pin) {
 }
 
 // ================= Datos iniciales para la app =================
-function init(a) {
+function initRaw_(a) {
   const u = chk_(a);
   const movs = rows_('Movimientos');
   const cat = rows_('Catalogo').filter(function (c) { return yes_(c.activo); }).map(function (c) {
@@ -242,8 +242,8 @@ function init(a) {
     cat: cat, pres: pres, top: top, procs: procs_(movs), formas: FORMAS, comps: COMP, biopsiaCU: biopsiaCU_(), mes: mes, plantillas: plantillas_(), hoy: hoyIso_() };
 }
 
-function arranque(a, mes) {
-  const ini = init(a);
+function arranqueRaw_(a, mes) {
+  const ini = initRaw_(a);
   const r = resumen_(mes || ini.mes);
   r.hoy = diaRes_(r.all, hoyIso_(), false);
   delete r.all; delete r.mv; delete r.procs;
@@ -289,7 +289,7 @@ function valPac_(d) {
 }
 function titulo_(s) { return s.toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
 
-function buscarPaciente(a, num) {
+function buscarPacienteRaw_(a, num) {
   chk_(a);
   const n = String(num || '').trim().toUpperCase();
   const p = rows_('Pacientes').find(function (x) { return String(x.num_doc).toUpperCase() === n; });
@@ -355,7 +355,7 @@ function crearProcedimiento(a, d) {
   });
 }
 
-function detalleProc(a, id) {
+function detalleProcRaw_(a, id) {
   chk_(a);
   const movs = rows_('Movimientos');
   const p = procs_(movs).find(function (x) { return x.id === String(id); });
@@ -445,7 +445,7 @@ function setComprobante(a, movId, tipo, numero) {
   set_('Movimientos', m._row, { comprobante: comp });
   return { ok: true };
 }
-function porFacturar(a) {
+function porFacturarRaw_(a) {
   chk_(a);
   const movs = rows_('Movimientos');
   const procs = procs_(movs);
@@ -608,7 +608,7 @@ function diaRes_(all, iso, detalle) {
   r.ing.sort(ord); r.egr.sort(ord); r.proc.ing.sort(ord); r.proc.egr.sort(ord);
   return r;
 }
-function dia(a, iso) {
+function diaRaw_(a, iso) {
   chk_(a);
   iso = /^\d{4}-\d{2}-\d{2}$/.test(String(iso || '')) ? String(iso) : hoyIso_();
   if (iso > hoyIso_()) iso = hoyIso_();
@@ -618,7 +618,7 @@ function dia(a, iso) {
   return r;
 }
 
-function movimientos(a, mes) {
+function movimientosRaw_(a, mes) {
   chk_(a);
   mes = mes || mesActual_();
   const hm = histMap_();
@@ -663,7 +663,7 @@ function cambiarFechaCobro(a, id, fecha) {
     return { ok: true };
   });
 }
-function historial(a) {
+function historialRaw_(a) {
   adm_(a);
   if (!ss_().getSheetByName('Historial')) return [];
   return rows_('Historial').slice(-300).reverse().map(function (h) {
@@ -810,7 +810,7 @@ function completarPaciente(a, procId, d) {
     return { ok: true };
   });
 }
-function previaImport(a, tx) {
+function previaImportRaw_(a, tx) {
   chk_(a);
   if (!tx || !tx.length) throw new Error('El archivo no tiene cobros.');
   return analizar_(tx);
@@ -964,7 +964,7 @@ function resumen_(mes) {
   };
 }
 
-function resumen(a, mes) {
+function resumenRaw_(a, mes) {
   chk_(a);
   const r = resumen_(mes || mesActual_());
   delete r.all; delete r.mv; delete r.procs;
@@ -972,7 +972,7 @@ function resumen(a, mes) {
 }
 
 // ================= Patología =================
-function patologia(a, mes) {
+function patologiaRaw_(a, mes) {
   chk_(a);
   mes = mes || mesActual_();
   const pat = rows_('Movimientos').filter(function (m) { return m.tipo === 'patologia' && !yes_(m.anulado); });
@@ -1278,3 +1278,27 @@ function instalar() {
   limpiarCache();
   Logger.log('Listo. Revisa la hoja "Usuarios" para ver los PIN de cada persona.');
 }
+
+// ================= Salida segura hacia la app =================
+// Google entrega null a la app si la respuesta trae algún valor de tipo fecha
+// (pasa cuando la hoja convierte sola un texto como "12/12" en fecha).
+// Todo lo que va a la app pasa por aquí: las fechas sueltas salen como texto dd/MM/yyyy.
+function out_(x) {
+  if (x === null || x === undefined) return x;
+  return JSON.parse(JSON.stringify(x, function (k, v) {
+    const o = this[k];
+    return (o instanceof Date) ? Utilities.formatDate(o, TZ, 'dd/MM/yyyy') : v;
+  }));
+}
+function init(a) { return out_(initRaw_(a)); }
+function arranque(a, mes) { return out_(arranqueRaw_(a, mes)); }
+function detalleProc(a, id) { return out_(detalleProcRaw_(a, id)); }
+function dia(a, iso) { return out_(diaRaw_(a, iso)); }
+function movimientos(a, mes) { return out_(movimientosRaw_(a, mes)); }
+function resumen(a, mes) { return out_(resumenRaw_(a, mes)); }
+function historial(a) { return out_(historialRaw_(a)); }
+function porFacturar(a) { return out_(porFacturarRaw_(a)); }
+function patologia(a, mes) { return out_(patologiaRaw_(a, mes)); }
+function previaImport(a, tx) { return out_(previaImportRaw_(a, tx)); }
+function buscarPaciente(a, num) { return out_(buscarPacienteRaw_(a, num)); }
+function usuarios() { return out_(usuariosRaw_()); }
