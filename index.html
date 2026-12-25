@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#85B2C4">
+<meta name="theme-color" content="#FFFFFF">
 <title>Dr. Daniel Villamizar Hernández | Ginecólogo y Medicina Fetal en Tarapoto</title>
-<meta name="description" content="El Dr. Daniel Villamizar Hernández es ginecólogo en Tarapoto certificado por la Fetal Medicine Foundation (FMF · ID 159925). Cribado del primer trimestre (11–13 semanas), ecografía de medicina fetal, ecografía ginecológica avanzada y mapeo de endometriosis.">
+<meta name="description" content="Ginecólogo en Tarapoto certificado por la Fetal Medicine Foundation (FMF · ID 159925). Embarazo y medicina fetal, consulta ginecológica, endometriosis, fertilidad y cirugía ginecológica.">
 <link rel="canonical" href="https://danielvillamizar.com/">
 <link rel="icon" href="/img/favicon.png" type="image/png">
 
@@ -19,279 +19,94 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Brandon Grotesque es comercial y no se puede incrustar libremente en la web.
-     Poppins (geométrica y redondeada) es el sustituto libre más cercano a tu logo. -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 
-<style>
-  /* ════════════════════════════════════════════════════════════
-     PALETA DE MARCA — Daniel Villamizar
-     Azul #85B2C4 · Rosa #F0AAB4 · Gris #5A5A59 · Blanco #FFFFFF
-     (--blue-deep / --blue-deeper son tonos más oscuros de tu azul,
-      necesarios para que el texto y los botones tengan contraste.)
-     ════════════════════════════════════════════════════════════ */
-  :root{
-    --bg:#FFFFFF;
-    --surface:#FFFFFF;
-    --mist:#EDF4F6;        /* banda suave (tinte de tu azul)   */
-    --pink-mist:#FCEFF1;   /* tinte rosado para detalles       */
-    --ink:#33322F;         /* titulares (gris cálido profundo) */
-    --ink-soft:#5A5A59;    /* texto / gris de marca            */
-    --blue:#85B2C4;        /* AZUL de marca                    */
-    --blue-deep:#3B7A91;   /* azul de acción/texto (contraste) */
-    --blue-deeper:#2C5E72; /* hover / paneles oscuros          */
-    --pink:#F0AAB4;        /* ROSA de marca                    */
-    --pink-deep:#D27D8C;   /* rosa legible para acentos        */
-    --line:#E7EBEC;        /* bordes finos                     */
-    --wa:#1FAD58;          /* WhatsApp                         */
-
-    --display:'Poppins',system-ui,sans-serif;
-    --body:'Mulish',system-ui,-apple-system,sans-serif;
-    --grad:linear-gradient(90deg,var(--pink),var(--blue));   /* firma rosa→azul de tu logo */
-    --shadow-card:0 1px 2px rgba(51,50,47,.04), 0 18px 40px -28px rgba(51,50,47,.32);
-    --shadow-lift:0 1px 2px rgba(51,50,47,.05), 0 30px 56px -32px rgba(51,50,47,.4);
-    --r:16px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  img{max-width:100%;display:block}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  a{color:var(--blue-deep);text-decoration:none}
-  :focus-visible{outline:2.5px solid var(--blue-deep);outline-offset:3px;border-radius:4px}
-
-  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.14;letter-spacing:-.01em;color:var(--ink)}
-
-  /* Eyebrow con barra rosa→azul (la firma de tu marca) */
-  .eyebrow{font-family:var(--body);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:16px;display:flex;align-items:center;gap:11px}
-  .eyebrow::before{content:"";width:30px;height:3px;border-radius:3px;background:var(--grad)}
-
-  /* ── NAV ─────────────────────────────────────── */
-  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(150%) blur(12px);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;max-width:1120px;margin:0 auto;gap:20px}
-  .brand{display:flex;align-items:center;gap:12px;min-width:0}
-  .brand img{height:46px;width:auto}
-  .brand-txt{font-family:var(--display);font-size:1.04rem;font-weight:600;color:var(--ink);line-height:1.05}
-  .brand-txt small{display:block;font-family:var(--body);font-size:.64rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-deep);margin-top:3px}
-  .nav-links{display:none;gap:28px;font-size:.92rem;font-weight:600}
-  .nav-links a{color:var(--ink-soft)}
-  .nav-links a:hover{color:var(--blue-deep)}
-  .nav-cta{font-family:var(--body);font-size:.86rem;font-weight:700;background:var(--blue-deep);color:#fff;padding:10px 19px;border-radius:999px;transition:background .2s;white-space:nowrap}
-  .nav-cta:hover{background:var(--blue-deeper)}
-
-  /* ── HERO ────────────────────────────────────── */
-  .hero{position:relative;overflow:hidden;padding:64px 0 54px}
-  .hero::before{content:"";position:absolute;top:-260px;right:-180px;width:620px;height:620px;background:radial-gradient(circle,rgba(133,178,196,.22),rgba(133,178,196,0) 66%);pointer-events:none}
-  .hero::after{content:"";position:absolute;top:120px;left:-180px;width:420px;height:420px;background:radial-gradient(circle,rgba(240,170,180,.16),rgba(240,170,180,0) 68%);pointer-events:none}
-  .hero-grid{display:grid;grid-template-columns:1fr;gap:40px;position:relative;align-items:center}
-  .hero h1{font-size:clamp(2.2rem,5.6vw,3.3rem);margin-bottom:8px;font-weight:600}
-  .hero .role{font-family:var(--body);font-size:1.05rem;font-weight:700;color:var(--blue-deep);margin-bottom:22px}
-  .capsule{font-size:1.06rem;color:var(--ink-soft);max-width:54ch;margin-bottom:26px}
-  .capsule strong{color:var(--ink);font-weight:700}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin-bottom:24px}
-  .btn{font-family:var(--body);font-weight:700;font-size:.95rem;padding:13px 24px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;transition:transform .15s,background .2s,box-shadow .2s;cursor:pointer}
-  .btn svg{width:18px;height:18px}
-  .btn-primary{background:var(--blue-deep);color:#fff;box-shadow:0 10px 24px -12px rgba(59,122,145,.7)}
-  .btn-primary:hover{background:var(--blue-deeper);transform:translateY(-1px)}
-  .btn-ghost{border:1.5px solid var(--line);color:var(--ink);background:var(--surface)}
-  .btn-ghost:hover{border-color:var(--blue-deep);color:var(--blue-deep)}
-  .btn-wa{background:var(--wa);color:#fff}
-  .btn-wa:hover{background:#199048;transform:translateY(-1px)}
-  .hero-trust{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.85rem;color:var(--ink-soft)}
-  .hero-trust b{color:var(--ink);font-weight:700}
-  .hero-trust span{display:inline-flex;align-items:center;gap:7px}
-  .hero-trust .dot{width:6px;height:6px;border-radius:50%;background:var(--pink)}
-
-  /* Retrato con credencial — respaldo elegante si la foto aún no existe */
-  .portrait-wrap{position:relative}
-  .portrait{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(155deg,var(--blue),var(--blue-deep));box-shadow:var(--shadow-lift)}
-  .portrait img.photo{width:100%;height:100%;object-fit:cover}
-  .portrait .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:24px}
-  .portrait .ph .mono{font-family:var(--display);font-weight:600;font-size:3rem;letter-spacing:.02em}
-  .portrait .ph small{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:8px}
-  .portrait.has-img .ph{display:none}
-  .pcred{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-radius:13px;padding:13px 16px 13px 18px;display:flex;align-items:center;gap:13px;box-shadow:0 12px 30px -16px rgba(51,50,47,.5);overflow:hidden}
-  .pcred::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--grad)}
-  .pcred .seal{width:40px;height:40px;border-radius:50%;border:2px solid var(--blue-deep);display:flex;align-items:center;justify-content:center;color:var(--blue-deep);flex-shrink:0}
-  .pcred .seal svg{width:20px;height:20px}
-  .pcred .t1{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-deep);font-weight:700}
-  .pcred .t2{font-family:var(--display);font-weight:500;font-size:.96rem;color:var(--ink);line-height:1.2}
-  .pcred .t3{font-size:.78rem;color:var(--ink-soft)}
-
-  /* ── ACCESOS RÁPIDOS ─────────────────────────── */
-  .quick{padding:6px 0}
-  .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;transition:transform .16s,box-shadow .16s,border-color .16s}
-  .qcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-card);border-color:var(--blue)}
-  .qcard .ico{width:42px;height:42px;border-radius:12px;background:var(--mist);display:flex;align-items:center;justify-content:center;color:var(--blue-deep)}
-  .qcard .ico svg{width:22px;height:22px;stroke-width:1.7}
-  .qcard h3{font-family:var(--body);font-size:.96rem;font-weight:700;color:var(--ink)}
-  .qcard p{font-size:.82rem;color:var(--ink-soft);line-height:1.45}
-
-  /* ── SECCIONES ───────────────────────────────── */
-  section.block{padding:60px 0}
-  section.block.alt{background:var(--mist)}
-  .sec-head{max-width:62ch;margin-bottom:38px}
-  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.3rem);margin-bottom:14px}
-  .sec-head p{color:var(--ink-soft);font-size:1.04rem}
-
-  .svc-grid{display:grid;grid-template-columns:1fr;gap:16px}
-  .svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .18s,box-shadow .18s,border-color .18s}
-  .svc:hover{transform:translateY(-3px);box-shadow:var(--shadow-card);border-color:var(--blue)}
-  .svc .ico{width:44px;height:44px;border-radius:12px;background:var(--mist);display:flex;align-items:center;justify-content:center;color:var(--blue-deep);margin-bottom:16px}
-  .svc .ico svg{width:23px;height:23px;stroke-width:1.7}
-  .svc .tag{font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--pink-deep);margin-bottom:7px;display:block}
-  .svc h3{font-size:1.18rem;margin-bottom:8px;font-weight:600}
-  .svc p{color:var(--ink-soft);font-size:.94rem}
-
-  /* ── BANDA DE CONFIANZA ──────────────────────── */
-  .trust-grid{display:grid;grid-template-columns:1fr;gap:22px}
-  .trust-item{display:flex;gap:15px;align-items:flex-start}
-  .trust-item .ico{width:46px;height:46px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--blue-deep);flex-shrink:0}
-  .trust-item .ico svg{width:23px;height:23px;stroke-width:1.7}
-  .trust-item h3{font-family:var(--display);font-size:1rem;font-weight:600;margin-bottom:4px}
-  .trust-item p{font-size:.9rem;color:var(--ink-soft)}
-
-  /* ── SOBRE MÍ ────────────────────────────────── */
-  .about{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
-  .about h2{font-size:clamp(1.7rem,3.6vw,2.3rem);margin-bottom:18px}
-  .about p{color:var(--ink-soft);margin-bottom:15px;font-size:1.04rem}
-  .about p strong{color:var(--ink);font-weight:700}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-  .stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:18px 20px}
-  .stat .n{font-family:var(--display);font-weight:600;font-size:1.8rem;color:var(--blue-deep);line-height:1}
-  .stat .l{font-size:.8rem;color:var(--ink-soft);margin-top:7px}
-  .about-aside{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-card);position:relative;overflow:hidden}
-  .about-aside::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--grad)}
-  .about-aside .ah{font-family:var(--body);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-deep);font-weight:700;margin:6px 0 14px}
-  .checklist{list-style:none;display:flex;flex-direction:column;gap:11px}
-  .checklist li{display:flex;gap:11px;font-size:.92rem;color:var(--ink-soft);align-items:flex-start}
-  .checklist svg{width:18px;height:18px;color:var(--blue-deep);flex-shrink:0;margin-top:2px;stroke-width:2.4}
-
-  /* ── FAQ ─────────────────────────────────────── */
-  details{background:var(--surface);border:1px solid var(--line);border-radius:13px;margin-bottom:11px;overflow:hidden;transition:border-color .2s}
-  details[open]{border-color:var(--blue)}
-  summary{cursor:pointer;list-style:none;padding:18px 22px;font-family:var(--display);font-weight:500;font-size:1.06rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-family:var(--body);font-size:1.5rem;font-weight:300;color:var(--blue-deep);transition:transform .2s;flex-shrink:0;line-height:1}
-  details[open] summary::after{transform:rotate(45deg)}
-  details .ans{padding:0 22px 21px;color:var(--ink-soft);font-size:1rem}
-
-  /* ── CONTACTO ────────────────────────────────── */
-  .contact{background:linear-gradient(150deg,var(--blue-deep),var(--blue-deeper));color:#fff;border-radius:24px;padding:40px;position:relative;overflow:hidden}
-  .contact::before{content:"";position:absolute;bottom:-180px;left:-130px;width:460px;height:460px;background:radial-gradient(circle,rgba(240,170,180,.28),rgba(240,170,180,0) 70%)}
-  .contact .inner{position:relative;display:grid;grid-template-columns:1fr;gap:30px}
-  .contact h2{color:#fff;font-size:clamp(1.7rem,3.6vw,2.3rem);margin-bottom:13px}
-  .contact .lead{color:#DCEAEF;margin-bottom:24px;max-width:44ch}
-  .ci{margin-bottom:16px}
-  .ci .k{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:#AECCD7;font-weight:700;margin-bottom:4px}
-  .ci .v{font-size:1.02rem;color:#fff}
-  .ci .v a{color:#fff;font-weight:600;border-bottom:1px solid rgba(255,255,255,.35)}
-  .map{border:0;width:100%;height:230px;border-radius:16px;margin-top:6px}
-
-  /* ── FOOTER ──────────────────────────────────── */
-  footer{padding:40px 0 56px;text-align:center;color:var(--ink-soft);font-size:.86rem}
-  footer .flogo{height:54px;width:auto;margin:0 auto 14px}
-  footer .fn{font-family:var(--display);font-weight:600;color:var(--ink);font-size:1.06rem;margin-bottom:6px}
-  .social{display:flex;justify-content:center;gap:14px;margin:18px 0 6px}
-  .social a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-soft);transition:.2s}
-  .social a:hover{color:var(--blue-deep);border-color:var(--blue)}
-  .social svg{width:18px;height:18px}
-  .disclaimer{max-width:62ch;margin:16px auto 0;font-size:.78rem;line-height:1.5}
-
-  /* ── FAB WhatsApp ────────────────────────────── */
-  .fab{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -8px rgba(31,173,88,.7);transition:transform .18s}
-  .fab:hover{transform:scale(1.06)}
-  .fab svg{width:28px;height:28px}
-
-  .sched{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-card)}
-  .sched iframe{display:block;width:100%;border:0;min-height:760px}
-  .sched-alt{margin-top:16px;font-size:.9rem;color:var(--ink-soft);text-align:center}
-  .btn-light{background:var(--surface);color:var(--blue-deep);border:1.5px solid var(--blue);font-weight:700}
-  .btn-light:hover{background:var(--mist);transform:translateY(-1px)}
-
-  @media(min-width:680px){
-    .quick-grid{grid-template-columns:repeat(3,1fr)}
-    .svc-grid{grid-template-columns:1fr 1fr}
-    .trust-grid{grid-template-columns:1fr 1fr}
-  }
-  @media(min-width:920px){
-    .nav-links{display:flex}
-    .hero-grid{grid-template-columns:1.2fr .85fr;gap:56px}
-    .quick-grid{grid-template-columns:repeat(5,1fr)}
-    .svc-grid{grid-template-columns:repeat(3,1fr)}
-    .trust-grid{grid-template-columns:repeat(4,1fr)}
-    .about{grid-template-columns:1.45fr 1fr;gap:48px}
-    .contact{padding:54px}
-    .contact .inner{grid-template-columns:1.05fr 1fr;gap:44px}
-  }
-  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important;animation:none !important}}
-</style>
+<!-- Tailwind CSS v3.4 ya compilado: solo las clases que usa esta página, sin descargar nada extra.
+     Para usar clases nuevas hay que volver a compilar.
+     Marca (brand): 50 #EFF6F8 · 100 #DCEAEF · 200 #AECCD7 · 600 #33728A (acento) · 700 #2C5E72 · 900 #1B3F4D · 950 #143240 -->
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Figtree,system-ui,-apple-system,Segoe UI,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[hidden]{display:none!important}html{color-scheme:light;scroll-behavior:smooth;scroll-padding-top:88px}summary::-webkit-details-marker{display:none}:focus-visible{outline:2px solid #33728a;outline-offset:3px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-x-0{left:0;right:0}.-bottom-40{bottom:-10rem}.-left-40{left:-10rem}.-right-16{right:-4rem}.-right-24{right:-6rem}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0}.top-24{top:6rem}.top-full{top:100%}.z-10{z-index:10}.z-50{z-index:50}.z-\[60\]{z-index:60}.col-span-2{grid-column:span 2/span 2}.mx-auto{margin-left:auto}.mr-auto,.mx-auto{margin-right:auto}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-14{margin-top:3.5rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/5\]{aspect-ratio:4/5}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-24{height:6rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-\[380px\]{height:380px}.h-\[860px\]{height:860px}.h-\[900px\]{height:900px}.h-\[min\(900px\2c calc\(100svh-7rem\)\)\]{height:min(900px,calc(100svh - 7rem))}.h-full{height:100%}.min-h-11{min-height:2.75rem}.min-h-12{min-height:3rem}.min-h-\[320px\]{min-height:320px}.min-h-\[560px\]{min-height:560px}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-auto{width:auto}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-md{max-width:28rem}.max-w-prose{max-width:65ch}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.list-none{list-style-type:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-px{gap:1px}.gap-x-10{-moz-column-gap:2.5rem;column-gap:2.5rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.gap-y-1{row-gap:.25rem}.gap-y-10{row-gap:2.5rem}.gap-y-12{row-gap:3rem}.gap-y-2{row-gap:.5rem}.gap-y-3{row-gap:.75rem}.gap-y-6{row-gap:1.5rem}.gap-y-8{row-gap:2rem}.space-y-12>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240/var(--tw-divide-opacity,1))}.divide-white\/15>:not([hidden])~:not([hidden]){border-color:hsla(0,0%,100%,.15)}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.text-balance{text-wrap:balance}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-t{border-top-width:1px}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-900{--tw-border-opacity:1;border-color:rgb(15 23 42/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/25{border-color:hsla(0,0%,100%,.25)}.border-white\/30{border-color:hsla(0,0%,100%,.3)}.bg-brand-50{--tw-bg-opacity:1;background-color:rgb(239 246 248/var(--tw-bg-opacity,1))}.bg-brand-600{--tw-bg-opacity:1;background-color:rgb(51 114 138/var(--tw-bg-opacity,1))}.bg-brand-900{--tw-bg-opacity:1;background-color:rgb(27 63 77/var(--tw-bg-opacity,1))}.bg-brand-950{--tw-bg-opacity:1;background-color:rgb(20 50 64/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200\/80{background-color:rgba(226,232,240,.8)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-whatsapp{--tw-bg-opacity:1;background-color:rgb(31 173 88/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1{padding:.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pb-7{padding-bottom:1.75rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-center{text-align:center}.font-sans{font-family:Figtree,system-ui,-apple-system,Segoe UI,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-7{line-height:1.75rem}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.08\]{line-height:1.08}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-normal{letter-spacing:0}.tracking-tight{letter-spacing:-.025em}.text-brand-100{--tw-text-opacity:1;color:rgb(220 234 239/var(--tw-text-opacity,1))}.text-brand-200{--tw-text-opacity:1;color:rgb(174 204 215/var(--tw-text-opacity,1))}.text-brand-600{--tw-text-opacity:1;color:rgb(51 114 138/var(--tw-text-opacity,1))}.text-brand-950{--tw-text-opacity:1;color:rgb(20 50 64/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-whatsapp{--tw-text-opacity:1;color:rgb(31 173 88/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-brand-200{text-decoration-color:#aeccd7}.decoration-white\/30{text-decoration-color:hsla(0,0%,100%,.3)}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-25{opacity:.25}.opacity-30{opacity:.3}.opacity-\[\.07\]{opacity:.07}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-slate-900\/10{--tw-shadow-color:rgba(15,23,42,.1);--tw-shadow:var(--tw-shadow-colored)}.shadow-slate-900\/5{--tw-shadow-color:rgba(15,23,42,.05);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.hover\:border-slate-400:hover{--tw-border-opacity:1;border-color:rgb(148 163 184/var(--tw-border-opacity,1))}.hover\:border-white\/50:hover{border-color:hsla(0,0%,100%,.5)}.hover\:bg-brand-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 248/var(--tw-bg-opacity,1))}.hover\:bg-brand-700:hover{--tw-bg-opacity:1;background-color:rgb(44 94 114/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:text-brand-600:hover{--tw-text-opacity:1;color:rgb(51 114 138/var(--tw-text-opacity,1))}.hover\:text-brand-700:hover{--tw-text-opacity:1;color:rgb(44 94 114/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:decoration-brand-600:hover{text-decoration-color:#33728a}.hover\:decoration-white:hover{text-decoration-color:#fff}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.group[open] .group-open\:block{display:block}.group[open] .group-open\:hidden{display:none}.group[open] .group-open\:rotate-45{--tw-rotate:45deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.peer:checked~.peer-checked\:bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.peer:checked~.peer-checked\:text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.peer:checked~.peer-checked\:shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.peer:focus-visible~.peer-focus-visible\:outline{outline-style:solid}.peer:focus-visible~.peer-focus-visible\:outline-2{outline-width:2px}.peer:focus-visible~.peer-focus-visible\:outline-brand-600{outline-color:#33728a}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:block{display:block}.sm\:h-12{height:3rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-\[1fr_auto\]{grid-template-columns:1fr auto}.sm\:grid-cols-\[4rem_1fr\]{grid-template-columns:4rem 1fr}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:gap-3{gap:.75rem}.sm\:whitespace-nowrap{white-space:nowrap}.sm\:p-10{padding:2.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-right{text-align:right}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:leading-tight{line-height:1.25}}@media (min-width:768px){.md\:-bottom-28{bottom:-7rem}.md\:right-\[max\(1rem\2c calc\(50\%-34rem\)\)\]{right:max(1rem,calc(50% - 34rem))}.md\:mt-0{margin-top:0}.md\:block{display:block}.md\:flex{display:flex}.md\:h-\[560px\]{height:560px}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:gap-10{gap:2.5rem}.md\:py-20{padding-top:5rem;padding-bottom:5rem}.md\:py-24{padding-top:6rem}.md\:pb-24,.md\:py-24{padding-bottom:6rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}.md\:leading-relaxed{line-height:1.625}.md\:opacity-60{opacity:.6}}@media (min-width:1024px){.lg\:sticky{position:sticky}.lg\:-top-16{top:-4rem}.lg\:right-\[max\(-9rem\2c calc\(50\%-52rem\)\)\]{right:max(-9rem,calc(50% - 52rem))}.lg\:top-28{top:7rem}.lg\:col-span-1{grid-column:span 1/span 1}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:aspect-\[8\/9\]{aspect-ratio:8/9}.lg\:max-w-none{max-width:none}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.lg\:grid-cols-\[1\.1fr_1fr\]{grid-template-columns:1.1fr 1fr}.lg\:grid-cols-\[1\.2fr_1fr\]{grid-template-columns:1.2fr 1fr}.lg\:grid-cols-\[1\.45fr_1fr\]{grid-template-columns:1.45fr 1fr}.lg\:grid-cols-\[1\.7fr_1fr\]{grid-template-columns:1.7fr 1fr}.lg\:grid-cols-\[1fr_1\.15fr\]{grid-template-columns:1fr 1.15fr}.lg\:grid-cols-\[1fr_1\.7fr\]{grid-template-columns:1fr 1.7fr}.lg\:flex-row{flex-direction:row}.lg\:items-end{align-items:flex-end}.lg\:justify-between{justify-content:space-between}.lg\:gap-16{gap:4rem}.lg\:gap-6{gap:1.5rem}.lg\:self-start{align-self:flex-start}.lg\:p-14{padding:3.5rem}.lg\:py-16{padding-top:4rem;padding-bottom:4rem}.lg\:text-6xl{font-size:3.75rem;line-height:1}}@media (min-width:1280px){.xl\:gap-1{gap:.25rem}.xl\:px-3{padding-left:.75rem;padding-right:.75rem}.xl\:text-\[15px\]{font-size:15px}}</style>
 </head>
-<body>
+<body class="bg-white font-sans text-slate-600 antialiased">
 
-<nav>
-  <div class="nav-in">
-    <a class="brand" href="/" aria-label="Inicio · Dr. Daniel Villamizar">
-      <img src="/img/logo.png" alt="Daniel Villamizar · Medicina materno fetal · Ginecólogo"
-           onerror="this.style.display='none';document.getElementById('brandtxt').style.display='block'">
-      <span id="brandtxt" class="brand-txt" style="display:none">Dr. Daniel Villamizar<small>Medicina fetal · Tarapoto</small></span>
+<!-- NAVEGACIÓN -->
+<!-- Símbolo del logo en vector: se reutiliza con <use href="#curva"> -->
+<svg width="0" height="0" class="absolute" aria-hidden="true"><symbol id="curva" viewBox="12 12 230 312"><path fill="var(--rosa)" fill-rule="evenodd" d="M99.2 322.6C98.1 322.4 96.3 322.1 95.2 322.1C94.2 322.0 92.5 321.8 91.4 321.6C90.3 321.4 88.7 321.1 87.9 321.0C87.0 320.9 85.7 320.7 84.9 320.5C84.2 320.3 82.9 320.1 82.1 319.9C76.2 319.0 64.2 315.5 58.0 313.0C52.4 310.8 47.8 308.5 43.5 305.9C27.2 296.1 16.3 281.2 14.0 265.8C13.9 265.1 13.6 263.7 13.4 262.6C12.7 259.0 12.7 245.2 13.4 242.4C13.5 241.9 13.8 240.4 13.9 239.2C14.1 238.1 14.3 236.5 14.5 235.8C14.7 235.1 14.9 234.1 15.0 233.6C17.1 223.1 22.7 212.3 29.8 204.9C36.9 197.7 49.4 191.0 59.6 189.0C60.1 188.9 61.1 188.7 61.8 188.5C62.4 188.3 63.8 188.1 64.9 187.9C66.0 187.8 67.3 187.6 67.8 187.4C68.3 187.3 70.0 187.1 71.5 187.0C73.0 186.9 75.8 186.7 77.6 186.4C82.3 185.8 84.7 185.9 90.9 186.6C92.0 186.7 94.3 186.9 96.0 187.0C97.9 187.1 99.7 187.3 100.7 187.5C101.6 187.7 103.2 187.9 104.3 188.0C105.4 188.1 106.9 188.3 107.6 188.5C108.3 188.7 109.4 188.9 110.0 189.0C112.9 189.5 113.2 190.6 111.4 194.4C103.8 210.7 93.6 239.6 91.1 252.4C90.9 253.0 90.7 254.1 90.5 254.8C90.3 255.5 90.1 256.6 90.0 257.3C89.9 258.0 89.7 259.1 89.5 259.8C89.3 260.4 89.1 261.6 89.0 262.4C88.9 263.2 88.7 264.6 88.5 265.5C88.3 266.4 88.1 268.1 88.0 269.4C87.9 270.7 87.7 272.3 87.6 273.1C87.0 276.5 86.9 285.1 87.5 287.2C87.6 287.5 87.8 288.6 87.9 289.6C89.4 299.9 96.8 312.9 104.2 318.3C109.1 321.9 109.5 322.2 108.2 322.8C107.4 323.2 101.7 323.0 99.2 322.6ZM63.1 291.6C63.7 291.0 63.8 290.1 63.8 286.8C63.9 281.5 64.1 277.1 64.5 275.3C64.7 274.5 64.9 272.9 65.0 271.9C65.1 271.0 65.3 269.7 65.4 269.1C65.6 268.5 65.8 267.3 66.0 266.3C66.4 264.3 67.0 261.3 67.5 259.6C67.7 258.9 67.9 258.1 67.9 257.8C69.1 250.9 73.6 237.0 81.2 216.8C83.1 211.6 83.1 210.8 81.3 209.9C79.2 209.0 72.0 208.7 69.0 209.5C68.2 209.6 66.9 209.9 66.1 210.1C50.5 213.0 35.6 227.8 33.1 242.8C32.9 243.6 32.7 245.0 32.5 246.0C30.1 257.3 35.4 272.7 44.9 281.9C51.2 288.1 61.2 293.4 63.1 291.6Z"/><path fill="var(--azul)" fill-rule="evenodd" d="M113.4 312.8C109.1 312.0 105.0 308.6 102.1 303.6C99.5 299.1 97.4 293.2 96.9 288.7C96.8 287.5 96.5 285.9 96.4 285.2C95.8 282.1 95.9 276.7 96.7 271.9C96.8 271.4 96.9 269.8 97.0 268.3C97.1 266.9 97.3 265.3 97.4 264.8C97.5 264.3 97.8 263.1 97.9 262.1C98.1 261.1 98.3 259.7 98.5 259.0C98.7 258.3 98.9 257.4 98.9 257.0C99.1 256.0 100.3 251.0 101.2 247.6C104.3 236.4 108.4 224.9 116.9 203.5C120.0 195.7 120.3 195.0 124.8 183.1C137.3 150.5 142.6 133.6 145.0 119.9C145.2 118.9 145.5 117.4 145.7 116.5C145.8 115.6 146.0 114.6 146.0 114.1C146.0 113.7 146.2 112.4 146.4 111.1C146.7 109.6 146.9 107.9 147.0 105.7C147.3 100.0 147.5 97.3 147.7 95.6C147.9 94.3 147.8 93.7 147.6 91.9C147.5 90.7 147.3 88.9 147.2 87.9C147.0 82.7 146.8 81.3 146.4 79.6C146.2 78.5 146.0 77.5 146.0 77.3C146.0 76.5 144.5 71.1 143.6 68.4C137.8 51.7 124.9 37.7 110.8 32.9C105.6 31.1 105.5 30.8 108.5 26.0C126.8 -3.2 171.9 19.0 182.4 62.4C182.6 63.4 182.9 64.9 183.0 65.9C183.1 66.8 183.4 68.7 183.6 70.1C184.2 73.5 184.1 86.4 183.5 89.6C183.3 90.6 183.1 92.5 183.0 93.8C182.9 95.1 182.7 96.6 182.6 97.2C182.4 97.7 182.2 99.0 182.1 100.0C181.9 100.9 181.6 102.6 181.4 103.7C177.2 122.5 170.3 139.8 156.1 166.9C152.7 173.4 145.5 186.3 141.1 193.9C140.3 195.2 138.9 197.7 137.9 199.4C135.8 203.0 131.6 210.2 129.7 213.4C118.2 232.5 107.9 256.2 106.9 265.7C106.2 272.6 106.8 278.1 108.5 280.8C113.6 288.7 120.3 281.8 136.3 252.4C146.6 233.6 156.4 218.7 163.7 210.7C164.4 210.0 165.4 208.9 165.9 208.3C175.7 197.1 198.1 188.7 210.8 191.4C211.7 191.7 213.0 191.9 213.8 192.1C226.8 194.6 239.7 209.6 241.0 223.9C241.9 233.8 240.0 243.0 235.7 249.3C234.0 251.8 233.3 251.6 231.3 247.6C219.3 223.6 197.4 221.9 179.3 243.5C175.7 247.9 174.8 249.0 172.5 252.0C167.6 258.5 164.5 263.2 153.7 280.0C136.6 306.7 126.0 315.4 113.4 312.8Z"/></symbol></svg>
+<nav class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8 lg:gap-6">
+    <a class="mr-auto flex min-w-0 items-center gap-2.5 rounded-lg sm:gap-3" href="/" aria-label="Inicio · Dr. Daniel Villamizar">
+      <svg class="h-11 w-auto shrink-0 sm:h-12" style="--rosa:#F0AAB4;--azul:#85B2C4" viewBox="0 0 230 312" aria-hidden="true"><use href="#curva"/></svg>
+      <span id="brandtxt" class="text-[15px] font-semibold leading-tight tracking-tight text-slate-900 sm:whitespace-nowrap sm:text-lg sm:leading-tight">Dr. Daniel Villamizar<small class="hidden text-[13px] font-medium tracking-normal text-slate-600 sm:block">Medicina materno fetal</small></span>
     </a>
-    <div class="nav-links">
-      <a href="#servicios">Estudios</a>
-      <a href="#confianza">Por qué elegirme</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#preguntas">Preguntas</a>
-      <a href="#contacto">Contacto</a>
+    <div class="hidden items-center gap-0.5 text-sm xl:gap-1 xl:text-[15px] font-medium text-slate-600 lg:flex">
+      <a class="whitespace-nowrap rounded-lg px-2 py-2 xl:px-3 transition-colors duration-200 hover:bg-slate-50 hover:text-slate-900" href="#servicios">Servicios</a>
+      <a class="whitespace-nowrap rounded-lg px-2 py-2 xl:px-3 transition-colors duration-200 hover:bg-slate-50 hover:text-slate-900" href="#calculadora">Calculadora</a>
+      <a class="whitespace-nowrap rounded-lg px-2 py-2 xl:px-3 transition-colors duration-200 hover:bg-slate-50 hover:text-slate-900" href="#confianza">Por qué elegirme</a>
+      <a class="whitespace-nowrap rounded-lg px-2 py-2 xl:px-3 transition-colors duration-200 hover:bg-slate-50 hover:text-slate-900" href="/sobre-mi/">Sobre mí</a>
+      <a class="whitespace-nowrap rounded-lg px-2 py-2 xl:px-3 transition-colors duration-200 hover:bg-slate-50 hover:text-slate-900" href="#preguntas">Preguntas</a>
+      <a class="whitespace-nowrap rounded-lg px-2 py-2 xl:px-3 transition-colors duration-200 hover:bg-slate-50 hover:text-slate-900" href="#contacto">Contacto</a>
     </div>
-    <a class="nav-cta" href="#agendar">Agenda tu cita</a>
+    <a class="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-lg bg-brand-600 px-3.5 sm:px-5 text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-700" href="#agendar">Agenda tu cita</a>
+    <details class="group lg:hidden" id="menu-movil">
+      <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg border border-slate-200/80 text-slate-900 transition-colors duration-200 hover:bg-slate-50" aria-label="Menú"><svg class="h-6 w-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg><svg class="hidden h-6 w-6 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></summary>
+      <div class="absolute inset-x-0 top-full border-b border-slate-200/80 bg-white px-5 pb-4 pt-2 shadow-lg shadow-slate-900/5 sm:px-8" onclick="if(event.target.closest('a'))this.parentElement.open=false">
+        <div class="mx-auto max-w-6xl divide-y divide-slate-100">
+          <a class="flex min-h-12 items-center text-lg font-medium text-slate-900" href="#servicios">Servicios</a>
+          <a class="flex min-h-12 items-center text-lg font-medium text-slate-900" href="#calculadora">Calculadora de embarazo</a>
+          <a class="flex min-h-12 items-center text-lg font-medium text-slate-900" href="#confianza">Por qué elegirme</a>
+          <a class="flex min-h-12 items-center text-lg font-medium text-slate-900" href="/sobre-mi/">Sobre mí y mi formación</a>
+          <a class="flex min-h-12 items-center text-lg font-medium text-slate-900" href="#preguntas">Preguntas</a>
+          <a class="flex min-h-12 items-center text-lg font-medium text-slate-900" href="#contacto">Contacto</a>
+        </div>
+      </div>
+    </details>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="wrap hero-grid">
+<!-- PORTADA -->
+<header class="relative overflow-hidden">
+  <svg class="pointer-events-none absolute -right-24 top-24 hidden h-[860px] w-auto opacity-30 md:block lg:right-[max(-9rem,calc(50%-52rem))] lg:-top-16" style="--rosa:#F0AAB4;--azul:#85B2C4" viewBox="0 0 230 312" aria-hidden="true"><use href="#curva"/></svg>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 sm:px-8 md:py-20 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-16">
     <div>
-      <div class="eyebrow">Ginecología · Medicina materno-fetal · Tarapoto</div>
-      <h1>Dr. Daniel Villamizar Hernández</h1>
-      <div class="role">Ginecólogo y especialista en medicina fetal</div>
-      <p class="capsule">
-        <strong>Ginecólogo en Tarapoto</strong> con 10 años de experiencia en ecografía obstétrica
-        y ginecológica avanzada, <strong>certificado por la Fetal Medicine Foundation (FMF) de
-        Londres</strong>. Realizo el cribado del primer trimestre (semanas 11–13), ecografía de
-        medicina fetal, ecografía ginecológica avanzada y mapeo de endometriosis.
+      <div class="text-[15px] font-semibold text-brand-600">Consultorio en Tarapoto, San Martín</div>
+      <h1 class="mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">Dr. Daniel Villamizar Hernández</h1>
+      <div class="mt-5 text-xl font-medium text-slate-900">Ginecólogo · Medicina Materno Fetal · Ecografía Avanzada</div>
+      <p class="mt-5 max-w-prose text-lg leading-relaxed text-slate-600">
+        <strong class="font-semibold text-slate-900">Ginecólogo en Tarapoto</strong> con 10 años de experiencia en ecografía obstétrica
+        y ginecológica avanzada, <strong class="font-semibold text-slate-900">certificado por la Fetal Medicine Foundation (FMF) de
+        Londres</strong>. Atiendo embarazo y medicina fetal,
+        consulta ginecológica, endometriosis, fertilidad y cirugía ginecológica.
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#agendar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 font-semibold transition-all duration-200 bg-brand-600 text-white shadow-sm hover:bg-brand-700" href="#agendar">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg>
           Agendar cita en línea
         </a>
-        <a class="btn btn-wa" href="https://wa.me/51970472115?text=Hola%20Dr.%20Villamizar%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.97.85 1.7 1.1 2 1.3.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.1.1.6-.1 1.3Z"/></svg>
-          WhatsApp · 970 472 115
+        <a class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 font-semibold transition-all duration-200 border border-slate-200 bg-white text-slate-900 shadow-sm hover:border-slate-300 hover:bg-slate-50" href="https://wa.me/51940828428?text=Hola%20Dr.%20Villamizar%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener">
+          <svg class="h-5 w-5 text-whatsapp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.97.85 1.7 1.1 2 1.3.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.1.1.6-.1 1.3Z"/></svg>
+          WhatsApp · 940 828 428
         </a>
       </div>
-      <div class="hero-trust">
-        <span><span class="dot"></span> <b>FMF</b> · ID 159925</span>
-        <span><span class="dot"></span> <b>10 años</b> de experiencia</span>
-        <span><span class="dot"></span> Software oficial FMF</span>
+      <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[15px] text-slate-600">
+        <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> <span><b class="font-semibold text-slate-900">FMF</b> · ID 159925</span></span>
+        <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> <span><b class="font-semibold text-slate-900">10 años</b> de experiencia</span></span>
+        <span class="inline-flex items-center gap-2"><svg class="h-4 w-4 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg> Software oficial FMF</span>
       </div>
     </div>
 
-    <div class="portrait-wrap">
-      <div class="portrait">
-        <img class="photo" src="/img/dr-daniel-villamizar-ginecologo-tarapoto.jpg"
-             alt="Dr. Daniel Villamizar Hernández, ginecólogo y especialista en medicina fetal en Tarapoto"
-             onload="this.closest('.portrait').classList.add('has-img')">
-        <div class="ph"><div class="mono">dv</div><small>Sube tu foto a /img/</small></div>
-        <div class="pcred">
-          <div class="seal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <div>
-            <div class="t1">Certificación verificable</div>
-            <div class="t2">The Fetal Medicine Foundation</div>
-            <div class="t3">FMF ID 159925 · Cribado 11–13 sem.</div>
-          </div>
+    <div class="portrait mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm lg:max-w-none">
+      <div class="relative aspect-[4/5] bg-brand-600 lg:aspect-[8/9]">
+        <img class="photo relative z-10 h-full w-full object-cover" width="1200" height="1600" src="/img/dr-daniel-villamizar-ginecologo-tarapoto.jpg"
+             alt="Dr. Daniel Villamizar Hernández, ginecólogo en Tarapoto, medicina materno fetal y ecografía avanzada">
+      </div>
+      <div class="flex items-center gap-4 border-t border-slate-200/80 p-5">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>
+        </div>
+        <div>
+          <div class="text-sm font-medium text-brand-600">Certificación verificable</div>
+          <div class="font-semibold text-slate-900">The Fetal Medicine Foundation</div>
+          <div class="text-sm text-slate-600">FMF ID 159925 · Cribado 11–13 sem.</div>
+          <a class="mt-1.5 inline-block text-sm font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://archive.fetalmedicine.org/lists/map/certified/NT" target="_blank" rel="noopener">Ver registro oficial de la FMF</a>
         </div>
       </div>
     </div>
@@ -299,243 +114,435 @@
 </header>
 
 <!-- ACCESOS RÁPIDOS -->
-<div class="quick wrap">
-  <div class="quick-grid">
-    <a class="qcard" href="#agendar">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></div>
-      <h3>Agendar cita</h3>
-      <p>Reserva en línea</p>
+<div class="mx-auto max-w-6xl px-5 pb-16 sm:px-8 md:pb-24">
+  <div class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-200/80 shadow-sm lg:grid-cols-5">
+    <a class="flex flex-col gap-4 bg-white p-5 transition-colors duration-200 hover:bg-slate-50 sm:p-6 col-span-2 lg:col-span-1" href="#agendar">
+      <div class="text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg></div>
+      <div><h3 class="font-semibold text-slate-900">Agendar cita</h3>
+      <p class="mt-0.5 text-sm text-slate-600">Reserva en línea</p></div>
     </a>
-    <a class="qcard" href="#servicios">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-6 4 14 3-9 2 4h4"/></svg></div>
-      <h3>Cribado 11–13</h3>
-      <p>Primer trimestre</p>
+    <a class="flex flex-col gap-4 bg-white p-5 transition-colors duration-200 hover:bg-slate-50 sm:p-6" href="/cribado-primer-trimestre-tarapoto/">
+      <div class="text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></div>
+      <div><h3 class="font-semibold text-slate-900">Cribado 11–13</h3>
+      <p class="mt-0.5 text-sm text-slate-600">Primer trimestre</p></div>
     </a>
-    <a class="qcard" href="#servicios">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4.5"/><path d="M5 21c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5"/></svg></div>
-      <h3>Medicina fetal</h3>
-      <p>Ecografía morfológica</p>
+    <a class="flex flex-col gap-4 bg-white p-5 transition-colors duration-200 hover:bg-slate-50 sm:p-6" href="#servicios">
+      <div class="text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></svg></div>
+      <div><h3 class="font-semibold text-slate-900">Ginecología</h3>
+      <p class="mt-0.5 text-sm text-slate-600">Consulta y prevención</p></div>
     </a>
-    <a class="qcard" href="#servicios">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
-      <h3>Endometriosis</h3>
-      <p>Mapeo ecográfico</p>
+    <a class="flex flex-col gap-4 bg-white p-5 transition-colors duration-200 hover:bg-slate-50 sm:p-6" href="/mapeo-endometriosis-tarapoto/">
+      <div class="text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg></div>
+      <div><h3 class="font-semibold text-slate-900">Endometriosis</h3>
+      <p class="mt-0.5 text-sm text-slate-600">Mapeo ecográfico</p></div>
     </a>
-    <a class="qcard" href="#contacto">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-4.5 7.5-8 7.5-11.5a7.5 7.5 0 0 0-15 0C4.5 13 7 16.5 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-      <h3>Cómo llegar</h3>
-      <p>Tarapoto, Piso 5</p>
+    <a class="flex flex-col gap-4 bg-white p-5 transition-colors duration-200 hover:bg-slate-50 sm:p-6" href="#contacto">
+      <div class="text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg></div>
+      <div><h3 class="font-semibold text-slate-900">Cómo llegar</h3>
+      <p class="mt-0.5 text-sm text-slate-600">Tarapoto, Piso 5</p></div>
     </a>
   </div>
 </div>
 
 <!-- SERVICIOS -->
-<section class="block" id="servicios">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Estudios que realizo</div>
-      <h2>Ecografía avanzada y diagnóstico prenatal</h2>
-      <p>Estudios ecográficos de alta precisión para cada etapa del embarazo y para la salud ginecológica de la mujer, con informe detallado e imágenes el mismo día.</p>
+<section class="border-y border-slate-200/80 bg-slate-50 py-16 md:py-24" id="servicios">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <div class="text-[15px] font-semibold text-brand-600">Servicios</div>
+      <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">Embarazo, ginecología y cirugía</h2>
+      <p class="mt-5 text-lg leading-relaxed text-slate-600">Toca un servicio para saber en qué consiste. Los estudios ecográficos incluyen informe detallado e imágenes el mismo día.</p>
     </div>
-    <div class="svc-grid">
-      <div class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2-6 4 14 3-9 2 4h4"/></svg></div>
-        <span class="tag">Primer trimestre</span>
-        <h3>Cribado 11–13 semanas</h3>
-        <p>Evaluación temprana del bebé con cálculo de riesgo mediante el software oficial de la FMF: translucencia nucal, hueso nasal, regurgitación tricuspídea, Doppler del ductus venoso y riesgo de preeclampsia.</p>
+    <div class="mt-12 grid items-start gap-5 lg:grid-cols-3 lg:gap-6">
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-7">
+        <div class="flex items-center gap-4"><div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12h.01" /> <path d="M15 12h.01" /> <path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /> <path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /></svg></div>
+        <h3 class="text-xl font-semibold leading-snug tracking-tight text-slate-900">Embarazo y medicina fetal</h3></div>
+        <div class="mt-5 divide-y divide-slate-100 border-t border-slate-100">
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Cribado 11–13 semanas <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Evaluación temprana del bebé con cálculo de riesgo mediante el software oficial de la FMF: translucencia nucal, hueso nasal, regurgitación tricuspídea, Doppler del ductus venoso y riesgo de preeclampsia.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="/cribado-primer-trimestre-tarapoto/">Más información</a><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=eco-genetica-5d" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Ecografía morfológica <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Estudio detallado de la anatomía fetal para el diagnóstico prenatal, recomendado especialmente entre las semanas 18 y 23 del embarazo.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=eco-morfologica-5d" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Ecocardiografía fetal <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Estudio detallado de la estructura y el funcionamiento del corazón del bebé, útil cuando hay factores de riesgo o un hallazgo en una ecografía previa.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://wa.me/51940828428?text=Hola%20Dr.%20Villamizar%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Ecografía Doppler fetal <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Evaluación del flujo sanguíneo del bebé y la placenta para vigilar el bienestar fetal, clave en el seguimiento de embarazos que requieren control especial.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=eco-crecimiento" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Control de embarazo de alto riesgo <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Seguimiento ecográfico cercano del embarazo cuando se requiere una vigilancia más estrecha de la madre y el bebé.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=inicio-control-prenatal" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+        </div>
       </div>
-      <div class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4.5"/><path d="M5 21c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5"/></svg></div>
-        <span class="tag">Medicina fetal</span>
-        <h3>Ecografía morfológica</h3>
-        <p>Estudio detallado de la anatomía fetal para el diagnóstico prenatal, recomendado especialmente entre las semanas 18 y 24 del embarazo.</p>
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-7">
+        <div class="flex items-center gap-4"><div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></svg></div>
+        <h3 class="text-xl font-semibold leading-snug tracking-tight text-slate-900">Ginecología</h3></div>
+        <div class="mt-5 divide-y divide-slate-100 border-t border-slate-100">
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Consulta ginecológica <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Conversamos sobre tus molestias y dudas, hago la revisión ginecológica y definimos tu tratamiento.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=consulta-ginecologica" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Papanicolaou y colposcopia <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Prevención del cáncer de cuello uterino con citología líquida, IVAA y test de Schiller.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=consulta-pap-ivaa-schiller" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Métodos anticonceptivos <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Orientación para elegir el método que mejor se adapta a ti, según tu salud y tus planes.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=consulta-anticonceptivos" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Ecografía ginecológica avanzada <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Estudio detallado de útero, ovarios y pelvis para evaluar miomas, quistes, pólipos y adenomiosis, siguiendo protocolos sistemáticos.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=eco-tv-ginecologica" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Ecografía mamaria <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Evalúa quistes, fibroadenomas y otras lesiones de la mama. Incluye informe y explicación.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=eco-mamaria" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+        </div>
       </div>
-      <div class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12s3-7 8.5-7 8.5 7 8.5 7-3 7-8.5 7S3.5 12 3.5 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
-        <span class="tag">Bienestar fetal</span>
-        <h3>Ecografía Doppler fetal</h3>
-        <p>Evaluación del flujo sanguíneo del bebé y la placenta para vigilar el bienestar fetal, clave en el seguimiento de embarazos que requieren control especial.</p>
-      </div>
-      <div class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4a4 4 0 0 1 4 4v3a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z"/><path d="M7 11a5 5 0 0 0 10 0M12 16v4M9 20h6"/></svg></div>
-        <span class="tag">Ginecología</span>
-        <h3>Ecografía ginecológica avanzada</h3>
-        <p>Estudio detallado de útero, ovarios y pelvis para evaluar miomas, quistes, pólipos y adenomiosis, siguiendo protocolos sistemáticos.</p>
-      </div>
-      <div class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10Z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
-        <span class="tag">Ginecología</span>
-        <h3>Mapeo de endometriosis</h3>
-        <p>Ecografía especializada que localiza y mapea las lesiones de endometriosis, incluida la endometriosis profunda, para ayudar a planificar el tratamiento.</p>
-      </div>
-      <div class="svc">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></svg></div>
-        <span class="tag">Embarazo</span>
-        <h3>Control de embarazo de alto riesgo</h3>
-        <p>Seguimiento ecográfico cercano del embarazo cuando se requiere una vigilancia más estrecha de la madre y el bebé.</p>
+      <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm sm:p-7">
+        <div class="flex items-center gap-4"><div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></svg></div>
+        <h3 class="text-xl font-semibold leading-snug tracking-tight text-slate-900">Endometriosis, fertilidad y cirugía</h3></div>
+        <div class="mt-5 divide-y divide-slate-100 border-t border-slate-100">
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Mapeo de endometriosis <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Ecografía especializada que localiza y mapea las lesiones de endometriosis, incluida la endometriosis profunda, para ayudar a planificar el tratamiento.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="/mapeo-endometriosis-tarapoto/">Más información</a><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=eco-endometriosis" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Consulta de fertilidad <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Evaluación para quienes buscan un embarazo, con ecografía transvaginal y seguimiento ecográfico del crecimiento de los folículos.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=fertilidad-tv5d" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">HyCoSy: permeabilidad de trompas <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Ecografía con contraste que evalúa si las trompas están abiertas, sin radiación. Se agenda entre el día 6 y el 11 del ciclo, cuando ya terminó el sangrado.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="/hycosy-tarapoto/">Más información</a><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=hycosy" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Histerosonografía <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Ecografía con líquido que muestra el interior del útero, para buscar pólipos o miomas.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="/histerosonografia-tarapoto/">Más información</a><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=histerosonografia" target="_blank" rel="noopener">Agendar</a></div>
+          </details>
+          <details class="group">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-3 font-medium text-slate-900 transition-colors duration-200 hover:text-brand-600">Cirugía ginecológica <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+            <p class="leading-relaxed text-slate-600">Empieza con una consulta: revisamos tu caso, si necesitas operarte, qué alternativas tienes y cómo prepararte.</p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pb-5 pt-3"><a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/?servicio=consulta-ginecologica" target="_blank" rel="noopener">Agendar evaluación</a></div>
+          </details>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BANDA DE CONFIANZA -->
-<section class="block alt" id="confianza">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Por qué elegirme</div>
-      <h2>Precisión certificada, cercanía humana</h2>
-    </div>
-    <div class="trust-grid">
-      <div class="trust-item">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <div><h3>Certificación FMF verificable</h3><p>Acreditado por la Fetal Medicine Foundation de Londres (ID 159925), consultable en su registro oficial.</p></div>
-      </div>
-      <div class="trust-item">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2.5L7 14M13 14h4"/></svg></div>
-        <div><h3>Software oficial de la FMF</h3><p>Cálculo de riesgo estandarizado y validado en estudios internacionales, no una estimación subjetiva.</p></div>
-      </div>
-      <div class="trust-item">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <div><h3>10 años de experiencia</h3><p>Una década dedicada a la ecografía obstétrica y ginecológica avanzada y al diagnóstico prenatal.</p></div>
-      </div>
-      <div class="trust-item">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div>
-        <div><h3>Informe el mismo día</h3><p>Recibes un informe ecográfico detallado, la explicación de los resultados e imágenes de tu bebé.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SOBRE MÍ -->
-<section class="block" id="sobre-mi">
-  <div class="wrap about">
+<!-- CALCULADORA -->
+<section class="relative overflow-hidden bg-brand-950 py-16 text-white md:py-24" id="calculadora">
+  <svg class="pointer-events-none absolute -left-40 -bottom-40 h-[900px] w-auto opacity-[.07]" style="--rosa:#FFFFFF;--azul:#FFFFFF" viewBox="0 0 230 312" aria-hidden="true"><use href="#curva"/></svg>
+  <div class="relative mx-auto grid max-w-6xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
     <div>
-      <div class="eyebrow">Sobre mí</div>
-      <h2>Diagnóstico preciso y atención cercana</h2>
-      <p>Soy el <strong>Dr. Daniel Villamizar Hernández</strong>, ginecólogo en Tarapoto con 10 años de experiencia, dedicado a la ecografía obstétrica y ginecológica avanzada y al diagnóstico prenatal.</p>
-      <p>Estoy <strong>certificado por la Fetal Medicine Foundation (FMF · ID 159925)</strong> de Londres en los componentes del cribado combinado del primer trimestre: translucencia nucal, hueso nasal, regurgitación tricuspídea, Doppler del ductus venoso y cribado de preeclampsia. Cuento además con licencia del software oficial de la FMF, que permite un cálculo de riesgo estandarizado y validado internacionalmente en la ecografía de las semanas 11 a 13.</p>
-      <p>Mi objetivo es que cada paciente reciba un diagnóstico claro y un acompañamiento humano. En cada consulta entrego un <strong>informe ecográfico detallado</strong>, la explicación de los resultados e imágenes de tu bebé.</p>
-      <div class="stats">
-        <div class="stat"><div class="n">10</div><div class="l">años de experiencia</div></div>
-        <div class="stat"><div class="n">FMF</div><div class="l">certificación internacional</div></div>
-        <div class="stat"><div class="n">11–13</div><div class="l">cribado del 1.er trimestre</div></div>
-        <div class="stat"><div class="n">159925</div><div class="l">FMF ID verificable</div></div>
+      <div class="text-[15px] font-semibold text-brand-200">Calculadora de embarazo</div>
+      <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight md:text-4xl">¿Qué ecografía me toca?</h2>
+      <p class="mt-5 max-w-prose text-lg leading-relaxed text-brand-100">Pon una fecha y verás tu semana de embarazo, tu fecha probable de parto y los días indicados para cada estudio.</p>
+      <form class="mt-8 rounded-2xl bg-white p-6 text-slate-900 shadow-sm sm:p-7" id="calc" onsubmit="return false">
+        <fieldset>
+          <legend class="font-semibold">¿Qué fecha conoces?</legend>
+          <div class="mt-3 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
+            <div><input class="peer sr-only" type="radio" name="calc-modo" id="calc-m-fur" value="fur" checked><label class="flex min-h-11 cursor-pointer items-center justify-center rounded-lg px-3 text-center text-[15px] font-semibold text-slate-600 transition-colors duration-200 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-brand-600" for="calc-m-fur">Última regla</label></div>
+            <div><input class="peer sr-only" type="radio" name="calc-modo" id="calc-m-eco" value="eco"><label class="flex min-h-11 cursor-pointer items-center justify-center rounded-lg px-3 text-center text-[15px] font-semibold text-slate-600 transition-colors duration-200 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-brand-600" for="calc-m-eco">Una ecografía</label></div>
+          </div>
+        </fieldset>
+        <div class="mt-6">
+          <label class="font-semibold" for="calc-fecha" id="calc-fecha-t">Primer día de tu última regla</label>
+          <input class="mt-2 block h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 transition-colors duration-200 hover:border-slate-400" type="date" id="calc-fecha">
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-4" id="calc-eco" hidden>
+          <div><label class="font-semibold" for="calc-sem">Semanas ese día</label><select class="mt-2 block h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 transition-colors duration-200 hover:border-slate-400" id="calc-sem"><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option></select></div>
+          <div><label class="font-semibold" for="calc-dia">Días</label><select class="mt-2 block h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 transition-colors duration-200 hover:border-slate-400" id="calc-dia"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+        </div>
+        <div class="mt-6 border-t border-slate-200 pt-6" id="calc-res" aria-live="polite">
+          <p class="leading-relaxed text-slate-600">Si tienes una ecografía del primer trimestre, usa esa opción: suele ser más exacta que la regla, sobre todo con ciclos irregulares.</p>
+        </div>
+      </form>
+      <p class="mt-5 max-w-prose text-[15px] leading-relaxed text-brand-100">Es una orientación y no reemplaza tu consulta. Los datos se calculan en tu equipo: no se guardan ni se envían.</p>
+    </div>
+    <div>
+      <ol class="divide-y divide-white/15 border-y border-white/15" id="calc-lista">
+        <li class="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[1fr_auto]" data-a="42" data-b="76" data-id="inicio-control-prenatal">
+          <div><div class="text-sm font-medium text-brand-200">Semanas 6 a 10</div><h3 class="mt-1 text-lg font-semibold tracking-tight">Primera ecografía e inicio del control prenatal</h3><p class="mt-1 text-[15px] leading-relaxed text-brand-100">Confirma que el embarazo está en el útero, los latidos y el tiempo de gestación.</p></div>
+          <div class="sm:text-right"><span class="est hidden rounded-full px-3 py-1 text-sm font-semibold"></span><div class="fec mt-1.5 text-[15px] text-brand-100"></div></div>
+        </li>
+        <li class="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[1fr_auto]" data-a="77" data-b="97" data-id="eco-genetica-5d">
+          <div><div class="text-sm font-medium text-brand-200">Semanas 11 a 13 y 6 días</div><h3 class="mt-1 text-lg font-semibold tracking-tight">Cribado del primer trimestre</h3><p class="mt-1 text-[15px] leading-relaxed text-brand-100">Calcula el riesgo de síndrome de Down y de preeclampsia. En la agenda aparece como «Ecografía genética».</p></div>
+          <div class="sm:text-right"><span class="est hidden rounded-full px-3 py-1 text-sm font-semibold"></span><div class="fec mt-1.5 text-[15px] text-brand-100"></div></div>
+        </li>
+        <li class="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[1fr_auto]" data-a="126" data-b="167" data-id="eco-morfologica-5d">
+          <div><div class="text-sm font-medium text-brand-200">Semanas 18 a 23</div><h3 class="mt-1 text-lg font-semibold tracking-tight">Ecografía morfológica</h3><p class="mt-1 text-[15px] leading-relaxed text-brand-100">Revisa en detalle toda la anatomía del bebé.</p></div>
+          <div class="sm:text-right"><span class="est hidden rounded-full px-3 py-1 text-sm font-semibold"></span><div class="fec mt-1.5 text-[15px] text-brand-100"></div></div>
+        </li>
+        <li class="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[1fr_auto]" data-a="196" data-b="230" data-id="eco-crecimiento">
+          <div><div class="text-sm font-medium text-brand-200">Semanas 28 a 32</div><h3 class="mt-1 text-lg font-semibold tracking-tight">Ecografía de crecimiento</h3><p class="mt-1 text-[15px] leading-relaxed text-brand-100">Evalúa el crecimiento, la placenta, el líquido y el flujo sanguíneo.</p></div>
+          <div class="sm:text-right"><span class="est hidden rounded-full px-3 py-1 text-sm font-semibold"></span><div class="fec mt-1.5 text-[15px] text-brand-100"></div></div>
+        </li>
+        <li class="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[1fr_auto]" data-a="245" data-b="265" data-id="eco-crecimiento">
+          <div><div class="text-sm font-medium text-brand-200">Semanas 35 a 37</div><h3 class="mt-1 text-lg font-semibold tracking-tight">Segundo control de crecimiento</h3><p class="mt-1 text-[15px] leading-relaxed text-brand-100">Comprueba el crecimiento y el bienestar antes del parto.</p></div>
+          <div class="sm:text-right"><span class="est hidden rounded-full px-3 py-1 text-sm font-semibold"></span><div class="fec mt-1.5 text-[15px] text-brand-100"></div></div>
+        </li>
+      </ol>
+      <p class="mt-6 max-w-prose text-[15px] leading-relaxed text-brand-100">La ecocardiografía fetal se indica cuando hay factores de riesgo o un hallazgo en otra ecografía.</p>
+      <p class="mt-4 flex gap-3 rounded-xl border border-white/20 p-4 text-[15px] leading-relaxed text-white"><svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></svg> <span>Si tienes sangrado, dolor intenso, pérdida de líquido, dolor de cabeza fuerte con visión borrosa, o sientes que tu bebé se mueve menos, no esperes tu cita: acude a emergencias.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ ELEGIRME -->
+<section class="py-16 md:py-24" id="confianza">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <div class="text-[15px] font-semibold text-brand-600">Por qué elegirme</div>
+      <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">Precisión certificada, cercanía humana</h2>
+    </div>
+    <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="border-t border-slate-200 pt-6">
+        <div class="text-brand-600"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></div>
+        <div><h3 class="mt-5 text-lg font-semibold tracking-tight text-slate-900">Certificación FMF verificable</h3><p class="mt-2 leading-relaxed text-slate-600">Acreditado por la Fetal Medicine Foundation de Londres (ID 159925), consultable en su registro oficial.</p></div>
+      </div>
+      <div class="border-t border-slate-200 pt-6">
+        <div class="text-brand-600"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /></svg></div>
+        <div><h3 class="mt-5 text-lg font-semibold tracking-tight text-slate-900">Software oficial de la FMF</h3><p class="mt-2 leading-relaxed text-slate-600">Cálculo de riesgo estandarizado y validado en estudios internacionales, no una estimación subjetiva.</p></div>
+      </div>
+      <div class="border-t border-slate-200 pt-6">
+        <div class="text-brand-600"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></svg></div>
+        <div><h3 class="mt-5 text-lg font-semibold tracking-tight text-slate-900">10 años de experiencia</h3><p class="mt-2 leading-relaxed text-slate-600">Una década dedicada a la ecografía obstétrica y ginecológica avanzada y al diagnóstico prenatal.</p></div>
+      </div>
+      <div class="border-t border-slate-200 pt-6">
+        <div class="text-brand-600"><svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg></div>
+        <div><h3 class="mt-5 text-lg font-semibold tracking-tight text-slate-900">Informe el mismo día</h3><p class="mt-2 leading-relaxed text-slate-600">Recibes un informe ecográfico detallado, la explicación de los resultados e imágenes de tu bebé.</p></div>
       </div>
     </div>
-    <aside class="about-aside">
-      <div class="ah">Áreas certificadas por la FMF</div>
-      <ul class="checklist">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></svg> Medición de translucencia nucal</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></svg> Evaluación del hueso nasal</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></svg> Regurgitación tricuspídea</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></svg> Doppler del ductus venoso</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></svg> Cribado de preeclampsia</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></svg> Software oficial FMF (licencia activa)</li>
-      </ul>
-    </aside>
+  </div>
+</section>
+
+<!-- SOBRE MÍ (resumen; el detalle está en /sobre-mi/) -->
+<section class="border-y border-slate-200/80 bg-slate-50 py-16 md:py-24" id="sobre-mi">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+    <div>
+      <div class="text-[15px] font-semibold text-brand-600">Sobre mí</div>
+      <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">Diagnóstico preciso y atención cercana</h2>
+      <p class="mt-6 max-w-prose text-lg leading-relaxed text-slate-600">Soy el <strong class="font-semibold text-slate-900">Dr. Daniel Villamizar Hernández</strong>, ginecólogo en Tarapoto con 10 años de experiencia, dedicado a la ecografía obstétrica y ginecológica avanzada y al diagnóstico prenatal. Mi objetivo es que cada paciente reciba un diagnóstico claro y un acompañamiento humano.</p>
+      <a class="mt-8 inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 font-semibold transition-all duration-200 border border-slate-200 bg-white text-slate-900 shadow-sm hover:border-slate-300 hover:bg-slate-50" href="/sobre-mi/">Conoce mi formación <svg class="h-5 w-5 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+    </div>
+    <ul class="divide-y divide-slate-200 border-y border-slate-200">
+      <li class="py-6"><h3 class="text-lg font-semibold tracking-tight text-slate-900">Medicina fetal</h3><p class="mt-1 leading-relaxed text-slate-600">Certificado por la Fetal Medicine Foundation, con diplomados en medicina materno fetal y ecocardiografía fetal avanzada.</p></li>
+      <li class="py-6"><h3 class="text-lg font-semibold tracking-tight text-slate-900">Endometriosis</h3><p class="mt-1 leading-relaxed text-slate-600">Entrenamiento en ecografía de endometriosis en Colombia, Argentina y Perú.</p></li>
+      <li class="py-6"><h3 class="text-lg font-semibold tracking-tight text-slate-900">Ginecología y ecografía</h3><p class="mt-1 leading-relaxed text-slate-600">Especialista en Obstetricia y Ginecología. CMP 82988 · RNE 34930.</p></li>
+    </ul>
   </div>
 </section>
 
 <!-- PREGUNTAS -->
-<section class="block alt" id="preguntas">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Preguntas frecuentes</div>
-      <h2>Lo que las pacientes suelen preguntar</h2>
+<section class="border-y border-slate-200/80 bg-slate-50 py-16 md:py-24" id="preguntas">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <div class="text-[15px] font-semibold text-brand-600">Preguntas frecuentes</div>
+      <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">Lo que las pacientes suelen preguntar</h2>
     </div>
-
-    <details open>
-      <summary>¿Qué es la ecografía 11–13 semanas y para qué sirve?</summary>
-      <div class="ans">Es la ecografía del primer trimestre que se realiza entre las semanas 11 y 13+6 de embarazo. Permite evaluar tempranamente la anatomía del bebé, medir la translucencia nucal y, combinada con tus datos y marcadores, estimar el riesgo de condiciones cromosómicas como el síndrome de Down y el riesgo de preeclampsia. Es la base del control prenatal moderno.</div>
-    </details>
-    <details>
-      <summary>¿Qué es la translucencia nucal?</summary>
-      <div class="ans">Es la medición ecográfica del líquido acumulado detrás del cuello del bebé durante el primer trimestre. Cuando este valor está aumentado puede asociarse a condiciones cromosómicas o cardíacas, por lo que es un marcador clave del cribado. Para ser fiable, debe medirla un profesional certificado por la FMF.</div>
-    </details>
-    <details>
-      <summary>¿Cómo se hace el cribado de preeclampsia en el primer trimestre?</summary>
-      <div class="ans">Se combina tu historia clínica, la presión arterial, el Doppler de las arterias uterinas y marcadores bioquímicos para estimar el riesgo de desarrollar preeclampsia más adelante en el embarazo. Identificarlo a tiempo permite iniciar medidas preventivas y un seguimiento más estrecho. Se utiliza el algoritmo y el software oficial de la FMF para este cálculo.</div>
-    </details>
-    <details>
-      <summary>¿Qué ventaja tiene usar el software de la FMF para el cálculo de riesgo?</summary>
-      <div class="ans">El software de la Fetal Medicine Foundation aplica algoritmos validados con estudios internacionales en cientos de miles de embarazos. Esto da un resultado estandarizado, reproducible y confiable, en lugar de una estimación subjetiva. Solo pueden usarlo profesionales certificados y auditados por la FMF.</div>
-    </details>
-    <details>
-      <summary>¿Qué es la ecografía ginecológica avanzada?</summary>
-      <div class="ans">Es un estudio ecográfico detallado del útero, los ovarios y la pelvis, más completo que una ecografía de rutina. Permite evaluar con precisión miomas, quistes, pólipos, adenomiosis y otras alteraciones, siguiendo protocolos sistemáticos. Es útil tanto para el diagnóstico como para planificar el tratamiento.</div>
-    </details>
-    <details>
-      <summary>¿Qué es el mapeo de endometriosis por ecografía?</summary>
-      <div class="ans">Es una ecografía especializada que localiza y mapea de forma sistemática las lesiones de endometriosis en la pelvis, incluida la endometriosis profunda. Este mapa detallado ayuda al equipo médico a decidir el mejor tratamiento y, si se requiere cirugía, a planificarla con mayor seguridad.</div>
-    </details>
+    <div class="divide-y divide-slate-200 border-y border-slate-200">
+      <details class="group" open>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-6 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 hover:text-brand-600">¿Qué es la ecografía 11–13 semanas y para qué sirve? <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+        <div class="max-w-prose pb-7 leading-relaxed text-slate-600">Es la ecografía del primer trimestre que se realiza entre las semanas 11 y 13+6 de embarazo. Permite evaluar tempranamente la anatomía del bebé, medir la translucencia nucal y, combinada con tus datos y marcadores, estimar el riesgo de condiciones cromosómicas como el síndrome de Down y el riesgo de preeclampsia. Es la base del control prenatal moderno.</div>
+      </details>
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-6 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 hover:text-brand-600">¿Qué es la translucencia nucal? <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+        <div class="max-w-prose pb-7 leading-relaxed text-slate-600">Es la medición ecográfica del líquido acumulado detrás del cuello del bebé durante el primer trimestre. Cuando este valor está aumentado puede asociarse a condiciones cromosómicas o cardíacas, por lo que es un marcador clave del cribado. Para ser fiable, debe medirla un profesional certificado por la FMF.</div>
+      </details>
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-6 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 hover:text-brand-600">¿Cómo se hace el cribado de preeclampsia en el primer trimestre? <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+        <div class="max-w-prose pb-7 leading-relaxed text-slate-600">Se combina tu historia clínica, la presión arterial, el Doppler de las arterias uterinas y marcadores bioquímicos para estimar el riesgo de desarrollar preeclampsia más adelante en el embarazo. Identificarlo a tiempo permite iniciar medidas preventivas y un seguimiento más estrecho. Se utiliza el algoritmo y el software oficial de la FMF para este cálculo.</div>
+      </details>
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-6 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 hover:text-brand-600">¿Qué ventaja tiene usar el software de la FMF para el cálculo de riesgo? <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+        <div class="max-w-prose pb-7 leading-relaxed text-slate-600">El software de la Fetal Medicine Foundation aplica algoritmos validados con estudios internacionales en cientos de miles de embarazos. Esto da un resultado estandarizado, reproducible y confiable, en lugar de una estimación subjetiva. Solo pueden usarlo profesionales certificados y auditados por la FMF.</div>
+      </details>
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-6 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 hover:text-brand-600">¿Qué es la ecografía ginecológica avanzada? <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+        <div class="max-w-prose pb-7 leading-relaxed text-slate-600">Es un estudio ecográfico detallado del útero, los ovarios y la pelvis, más completo que una ecografía de rutina. Permite evaluar con precisión miomas, quistes, pólipos, adenomiosis y otras alteraciones, siguiendo protocolos sistemáticos. Es útil tanto para el diagnóstico como para planificar el tratamiento.</div>
+      </details>
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-6 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 hover:text-brand-600">¿Qué es el mapeo de endometriosis por ecografía? <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+        <div class="max-w-prose pb-7 leading-relaxed text-slate-600">Es una ecografía especializada que localiza y mapea de forma sistemática las lesiones de endometriosis en la pelvis, incluida la endometriosis profunda. Este mapa detallado ayuda al equipo médico a decidir el mejor tratamiento y, si se requiere cirugía, a planificarla con mayor seguridad.</div>
+      </details>
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-6 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 hover:text-brand-600">¿Cuándo conviene una consulta de fertilidad? <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+        <div class="max-w-prose pb-7 leading-relaxed text-slate-600">Si llevas 12 meses buscando un embarazo con relaciones regulares y sin protección, o 6 meses si tienes 35 años o más. Conviene consultar antes si tus ciclos son irregulares, si tienes endometriosis o si pasas de los 40 años.</div>
+      </details>
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-6 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 hover:text-brand-600">¿Qué es la HyCoSy y para qué sirve? <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+        <div class="max-w-prose pb-7 leading-relaxed text-slate-600">Es una ecografía con contraste que evalúa si las trompas están abiertas, sin usar radiación. Se realiza entre el día 6 y el 11 del ciclo. <a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="/hycosy-tarapoto/">Conoce cómo se hace y cómo prepararte</a>.</div>
+      </details>
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-6 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 hover:text-brand-600">¿Cómo funciona el abono para reservar mi cita? <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+        <div class="max-w-prose pb-7 leading-relaxed text-slate-600">Al reservar eliges el servicio, el día y la hora, y pagas un abono con Yape o Plin. También puede pagarlo un familiar con el enlace de tu cita. El resto se paga el día de la atención. Si no subes el comprobante dentro del plazo indicado, la cita se cancela y la hora queda libre.</div>
+      </details>
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-lg py-6 text-lg font-semibold tracking-tight text-slate-900 transition-colors duration-200 hover:text-brand-600">¿Puedo reprogramar mi cita? <svg class="h-5 w-5 shrink-0 text-brand-600 transition-transform duration-200 group-open:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></summary>
+        <div class="max-w-prose pb-7 leading-relaxed text-slate-600">Sí, una sola vez y para el mismo servicio, desde el enlace de tu cita. Tu abono pasa a la nueva hora. Te recomiendo hacerlo con anticipación.</div>
+      </details>
+    </div>
   </div>
 </section>
 
 <!-- AGENDAR EN LÍNEA -->
-<section class="block alt" id="agendar">
-  <div class="wrap">
-    <div class="sec-head" style="margin-bottom:28px">
-      <div class="eyebrow">Reserva en línea</div>
-      <h2>Agenda tu cita</h2>
-      <p>Elige el estudio y el horario que prefieras. Tu reserva se confirma al instante.</p>
+<section class="py-16 md:py-24" id="agendar">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <div class="text-[15px] font-semibold text-brand-600">Reserva en línea</div>
+      <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">Agenda tu cita</h2>
+      <p class="mt-5 text-lg leading-relaxed text-slate-600">Elige el estudio y el horario que prefieras. Tu reserva se confirma al pagar el abono con Yape o Plin.</p>
     </div>
-    <div class="sched">
-      <iframe title="Agenda de citas — Dr. Daniel Villamizar"
-        src="https://app.acuityscheduling.com/schedule.php?owner=31060895&ref=embedded_csp"
-        width="100%" height="800" frameborder="0"></iframe>
+    <div class="mt-10 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+      <iframe class="block h-[min(900px,calc(100svh-7rem))] min-h-[560px] w-full border-0" title="Agenda de citas — Dr. Daniel Villamizar"
+        src="https://citas.danielvillamizar.com/" loading="lazy" allow="clipboard-write"></iframe>
     </div>
-    <p class="sched-alt">¿Prefieres otra vía? <a href="https://drvilla.as.me" target="_blank" rel="noopener">Abre la agenda en una pestaña nueva</a> o escríbeme por <a href="https://wa.me/51970472115?text=Hola%20Dr.%20Villamizar%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener">WhatsApp</a>.</p>
+    <p class="mt-6 text-center text-slate-600">¿Prefieres otra vía? <a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://citas.danielvillamizar.com/" target="_blank" rel="noopener">Abre la agenda en una pestaña nueva</a> o escríbeme por <a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="https://wa.me/51940828428?text=Hola%20Dr.%20Villamizar%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener">WhatsApp</a>.</p>
   </div>
-  <script src="https://embed.acuityscheduling.com/js/embed.js" type="text/javascript" async></script>
 </section>
 
 <!-- CONTACTO -->
-<section class="block" id="contacto">
-  <div class="wrap">
-    <div class="contact">
-      <div class="inner">
-        <div>
-          <div class="eyebrow" style="color:#AECCD7">Ubicación y contacto</div>
-          <h2>Dónde encontrarme en Tarapoto</h2>
-          <p class="lead">Atención en consultorio privado, previa cita. Reserva en línea o escríbeme por WhatsApp.</p>
-          <div style="display:flex;flex-wrap:wrap;gap:12px">
-            <a class="btn btn-light" href="#agendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg> Agendar cita</a>
-            <a class="btn btn-wa" href="https://wa.me/51970472115?text=Hola%20Dr.%20Villamizar%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.97.85 1.7 1.1 2 1.3.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.1.1.6-.1 1.3Z"/></svg> WhatsApp · 970 472 115</a>
-          </div>
-          <div style="margin-top:24px">
-            <div class="ci"><div class="k">Consultorio</div><div class="v">Clínica Rodríguez y Especialistas 2, Piso 5</div></div>
-            <div class="ci"><div class="k">Dirección</div><div class="v">Jr. Paraguay 136, Tarapoto, San Martín</div></div>
-            <div class="ci"><div class="k">Teléfonos</div><div class="v"><a href="tel:+51970472115">970 472 115</a> · <a href="tel:+51923563943">923 563 943</a></div></div>
-            <div class="ci"><div class="k">Horario de atención</div><div class="v">Lunes a viernes · 8:00–13:00 y 15:30–21:30 · Previa cita</div></div>
-          </div>
+<section class="border-t border-slate-200/80 bg-slate-50 py-16 md:py-24" id="contacto">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid overflow-hidden rounded-2xl bg-brand-950 text-white shadow-sm lg:grid-cols-[1.1fr_1fr]">
+      <div class="p-7 sm:p-10 lg:p-14">
+        <div class="text-[15px] font-semibold text-brand-200">Ubicación y contacto</div>
+        <h2 class="mt-3 text-balance text-3xl font-bold tracking-tight text-white md:text-4xl">Dónde encontrarme en Tarapoto</h2>
+        <p class="mt-5 max-w-prose text-lg leading-relaxed text-brand-100">Atención en consultorio privado, previa cita. Reserva en línea o escríbeme por WhatsApp.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 font-semibold transition-all duration-200 bg-white text-slate-900 shadow-sm hover:bg-brand-50" href="#agendar"><svg class="h-5 w-5 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></svg> Agendar cita</a>
+          <a class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 font-semibold transition-all duration-200 border border-white/25 text-white hover:border-white/50 hover:bg-white/10" href="https://wa.me/51940828428?text=Hola%20Dr.%20Villamizar%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.97.85 1.7 1.1 2 1.3.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.1.1.6-.1 1.3Z"/></svg> WhatsApp · 940 828 428</a>
         </div>
-        <div>
-          <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Jr.%20Paraguay%20136,%20Tarapoto,%20San%20Mart%C3%ADn,%20Per%C3%BA&output=embed"
-            title="Ubicación del consultorio en Jr. Paraguay 136, Tarapoto"></iframe>
+        <div class="mt-10 grid gap-x-8 gap-y-6 border-t border-white/15 pt-8 sm:grid-cols-2">
+          <div><div class="text-sm text-brand-200">Consultorio</div><div class="mt-1 font-medium text-white">Clínica Rodríguez y Especialistas 2, Piso 5</div></div>
+          <div><div class="text-sm text-brand-200">Dirección</div><div class="mt-1 font-medium text-white">Jr. Paraguay 136, Tarapoto, San Martín</div></div>
+          <div><div class="text-sm text-brand-200">Llamadas y WhatsApp</div><div class="mt-1 font-medium text-white"><a class="underline decoration-white/30 underline-offset-4 transition-colors duration-200 hover:decoration-white" href="tel:+51940828428">940 828 428</a></div></div>
+          <div><div class="text-sm text-brand-200">Otro WhatsApp</div><div class="mt-1 font-medium text-white"><a class="underline decoration-white/30 underline-offset-4 transition-colors duration-200 hover:decoration-white" href="https://wa.me/51970472115?text=Hola%20Dr.%20Villamizar%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener">970 472 115</a></div></div>
+          <div class="sm:col-span-2"><div class="text-sm text-brand-200">Horario de atención</div><div class="mt-1 font-medium text-white">Lunes a viernes · 8:00–13:00 y 15:30–21:30 · Previa cita</div></div>
         </div>
+      </div>
+      <div class="min-h-[320px] bg-brand-900">
+        <iframe class="h-full min-h-[320px] w-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Jr.%20Paraguay%20136,%20Tarapoto,%20San%20Mart%C3%ADn,%20Per%C3%BA&output=embed"
+          title="Ubicación del consultorio en Jr. Paraguay 136, Tarapoto"></iframe>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <img class="flogo" src="/img/logo.png" alt="Daniel Villamizar · Medicina materno fetal" onerror="this.style.display='none'">
-    <div class="fn">Dr. Daniel Villamizar Hernández</div>
-    <div>Ginecólogo · Medicina materno-fetal · FMF ID 159925 · Tarapoto, San Martín, Perú</div>
-    <div class="social">
-      <a href="https://www.facebook.com/drdanielvh" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2 0-3 1-3 3v2H8v3h3v7h3v-7h2.5l.5-3H14V9.5c0-.4.2-.5.6-.5Z"/></svg></a>
-      <a href="https://www.instagram.com/drdanielvh" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://www.linkedin.com/in/daniel-villamizar-hern%C3%A1ndez-b5a8a272/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.4 8.5h3.1V21H3.4V8.5Zm5.6 0h2.97v1.7h.04c.41-.78 1.42-1.6 2.93-1.6 3.13 0 3.71 2.06 3.71 4.74V21h-3.1v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9V8.5Z"/></svg></a>
+<!-- PIE DE PÁGINA -->
+<footer class="border-t border-slate-200/80 bg-white">
+  <div class="mx-auto max-w-6xl px-5 py-14 text-center text-[15px] text-slate-600 sm:px-8">
+    <img class="mx-auto h-24 w-auto" width="748" height="336" src="/img/logo.png" alt="Daniel Villamizar · Medicina materno fetal" onerror="this.style.display='none'">
+    <div class="mt-5 text-lg font-semibold tracking-tight text-slate-900">Dr. Daniel Villamizar Hernández</div>
+    <div class="mt-1 leading-7">
+      <div>Ginecólogo · Medicina materno-fetal</div>
+      <div>CMP 82988 · RNE 34930 · FMF ID 159925</div>
+      <div>Tarapoto, San Martín, Perú</div>
     </div>
-    <p class="disclaimer">La información de este sitio es de carácter informativo y no reemplaza una consulta médica. El diagnóstico y las indicaciones se realizan de forma individual durante la consulta.</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
+      <a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="/sobre-mi/">Sobre mí</a>
+      <a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="/cribado-primer-trimestre-tarapoto/">Cribado del primer trimestre</a>
+      <a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="/mapeo-endometriosis-tarapoto/">Mapeo de endometriosis</a>
+      <a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="/hycosy-tarapoto/">HyCoSy</a>
+      <a class="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-4 transition-colors duration-200 hover:text-brand-700 hover:decoration-brand-600" href="/histerosonografia-tarapoto/">Histerosonografía</a>
+    </div>
+    <div class="mt-6 flex justify-center gap-3">
+      <a class="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 shadow-sm transition-all duration-200 hover:border-slate-300 hover:text-brand-600" href="https://www.facebook.com/drdanielvh" target="_blank" rel="noopener" aria-label="Facebook"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg></a>
+      <a class="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 shadow-sm transition-all duration-200 hover:border-slate-300 hover:text-brand-600" href="https://www.instagram.com/drdanielvh" target="_blank" rel="noopener" aria-label="Instagram"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /> <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /> <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg></a>
+      <a class="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200/80 bg-white text-slate-600 shadow-sm transition-all duration-200 hover:border-slate-300 hover:text-brand-600" href="https://www.linkedin.com/in/daniel-villamizar-hern%C3%A1ndez-b5a8a272/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></svg></a>
+    </div>
+    <p class="mx-auto mt-8 max-w-2xl text-sm leading-relaxed text-slate-500">La información de este sitio es de carácter informativo y no reemplaza una consulta médica. El diagnóstico y las indicaciones se realizan de forma individual durante la consulta.</p>
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/51970472115?text=Hola%20Dr.%20Villamizar%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.97.85 1.7 1.1 2 1.3.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.1.1.6-.1 1.3Z"/></svg>
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a class="fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg shadow-slate-900/10 transition-all duration-200 hover:scale-105" href="https://wa.me/51940828428?text=Hola%20Dr.%20Villamizar%2C%20quisiera%20agendar%20una%20cita." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.97.85 1.7 1.1 2 1.3.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.5.3.1.1.1.6-.1 1.3Z"/></svg>
 </a>
+
+<script>
+// Calculadora de embarazo: todo se calcula en el navegador, no envía datos.
+{
+  const $ = (id) => document.getElementById(id);
+  const filas = [...document.querySelectorAll('#calc-lista li')];
+  const DIA = 864e5;
+  const aDia = (t) => { const [y, m, d] = t.split('-').map(Number); return Date.UTC(y, m - 1, d) / DIA; };
+  const hoy = () => { const h = new Date(); return Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) / DIA; };
+  const iso = (n) => new Date(n * DIA).toISOString().slice(0, 10);
+  const corta = (n) => new Date(n * DIA).toLocaleDateString('es-PE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const larga = (n) => new Date(n * DIA).toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const inicial = $('calc-res').innerHTML;
+  const TONO = { ahora: 'bg-white text-brand-950', futuro: 'border border-white/30 text-white', pasado: 'text-brand-200' };
+  const limpiar = () => filas.forEach((f) => { f.querySelector('.est').className = 'est hidden rounded-full px-3 py-1 text-sm font-semibold'; f.querySelector('.fec').textContent = ''; f.style.opacity = ''; });
+  const aviso = (t) => { $('calc-res').innerHTML = '<p class="font-medium leading-relaxed text-slate-900"></p>'; $('calc-res').firstChild.textContent = t; };
+
+  function calcular() {
+    const eco = $('calc-m-eco').checked;
+    $('calc-eco').hidden = !eco;
+    $('calc-fecha-t').textContent = eco ? 'Fecha de esa ecografía' : 'Primer día de tu última regla';
+    $('calc-fecha').max = iso(hoy());
+    limpiar();
+    const v = $('calc-fecha').value;
+    if (!v) { $('calc-res').innerHTML = inicial; return; }
+    const f = aDia(v), h = hoy();
+    if (f > h) return aviso('Esa fecha todavía no llega. Revisa el día, el mes y el año.');
+    const fur = eco ? f - (Number($('calc-sem').value) * 7 + Number($('calc-dia').value)) : f;
+    const eg = h - fur;
+    if (eg >= 294) return aviso('Con esa fecha tendrías 42 semanas o más. Revísala; si es correcta y sigues embarazada, acude hoy mismo a emergencias.');
+    const sem = Math.floor(eg / 7), dias = eg - sem * 7;
+    let sig = null;
+    filas.forEach((li) => {
+      const a = Number(li.dataset.a), b = Number(li.dataset.b);
+      const e = eg > b ? 'pasado' : eg >= a ? 'ahora' : 'futuro';
+      if (!sig && e !== 'pasado') sig = { li, e, a, b };
+      const s = li.querySelector('.est');
+      s.className = 'est inline-block rounded-full px-3 py-1 text-sm font-semibold ' + TONO[e];
+      s.textContent = { ahora: 'Te toca ahora', futuro: 'Próxima', pasado: 'Ya pasó' }[e];
+      li.querySelector('.fec').textContent = 'Del ' + corta(fur + a) + ' al ' + corta(fur + b);
+      li.style.opacity = e === 'pasado' ? '.65' : '';
+    });
+    const r = $('calc-res'); r.replaceChildren();
+    const p = (c, t) => { const x = document.createElement('p'); x.className = c; x.textContent = t; r.append(x); };
+    p('text-[15px] text-slate-600', 'Hoy tienes');
+    p('mt-1 text-3xl font-bold tracking-tight', sem + (sem === 1 ? ' semana' : ' semanas') + (dias ? ' y ' + dias + (dias === 1 ? ' día' : ' días') : ''));
+    p('mt-2 text-slate-600', 'Fecha probable de parto: ' + larga(fur + 280));
+    if (eg >= 280) { p('mt-4 font-semibold', 'Ya cumpliste las 40 semanas. Comunícate hoy con tu médico para que evalúe a tu bebé.'); return; }
+    if (!sig) { p('mt-4 leading-relaxed', 'Ya pasaron las fechas de estos estudios. Continúa con tus controles prenatales según te indique tu médico.'); return; }
+    const n = sig.li.querySelector('h3').textContent;
+    p('mt-4 font-semibold leading-snug', sig.e === 'ahora' ? 'Te toca: ' + n : 'Tu próximo estudio: ' + n);
+    p('mt-1 text-[15px] text-slate-600', sig.e === 'ahora' ? 'Tienes hasta el ' + larga(fur + sig.b) + '.' : 'Agéndala entre el ' + larga(fur + sig.a) + ' y el ' + larga(fur + sig.b) + '.');
+    const l = document.createElement('a');
+    l.className = 'mt-5 flex min-h-12 items-center justify-center rounded-lg bg-brand-600 px-6 font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-700';
+    l.href = 'https://citas.danielvillamizar.com/?servicio=' + sig.li.dataset.id; l.target = '_blank'; l.rel = 'noopener';
+    l.textContent = 'Agendar este estudio'; r.append(l);
+  }
+  $('calc').addEventListener('input', calcular);
+  $('calc').addEventListener('change', calcular);
+  calcular();
+}
+</script>
 
 <script type="application/ld+json">
 {
@@ -554,10 +561,13 @@
   "image": {
     "@type": "ImageObject",
     "url": "https://danielvillamizar.com/img/dr-daniel-villamizar-ginecologo-tarapoto.jpg",
-    "caption": "Dr. Daniel Villamizar Hernández, ginecólogo y especialista en medicina fetal en Tarapoto"
+    "caption": "Dr. Daniel Villamizar Hernández, ginecólogo, medicina materno fetal y ecografía avanzada en Tarapoto"
   },
-  "medicalSpecialty": ["Gynecologic", "Obstetric"],
-  "telephone": "+51970472115",
+  "medicalSpecialty": [
+    "Gynecologic",
+    "Obstetric"
+  ],
+  "telephone": "+51940828428",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Jr. Paraguay 136, Clínica Rodríguez y Especialistas 2, Piso 5",
@@ -565,29 +575,196 @@
     "addressRegion": "San Martín",
     "addressCountry": "PE"
   },
-  "areaServed": { "@type": "City", "name": "Tarapoto" },
-  "knowsLanguage": "es",
-  "hasCredential": {
-    "@type": "EducationalOccupationalCredential",
-    "credentialCategory": "certification",
-    "name": "FMF Certificate of Competence - First Trimester Screening (11-13 weeks)",
-    "identifier": "FMF ID 159925",
-    "recognizedBy": {
-      "@type": "Organization",
-      "name": "The Fetal Medicine Foundation",
-      "url": "https://fetalmedicine.org"
-    }
+  "areaServed": {
+    "@type": "City",
+    "name": "Tarapoto"
   },
+  "knowsLanguage": "es",
+  "hasCredential": [
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "certification",
+      "name": "FMF Certificate of Competence - First Trimester Screening (11-13 weeks)",
+      "identifier": "FMF ID 159925",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "The Fetal Medicine Foundation",
+        "url": "https://fetalmedicine.org"
+      },
+      "url": "https://archive.fetalmedicine.org/lists/map/certified/NT"
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "diploma",
+      "name": "Diplomado en Ecocardiografía Fetal Avanzada (2026)",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Instituto Peruano de Medicina y Cirugía Fetal"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "diploma",
+      "name": "Diplomado Avanzado de Medicina y Cirugía Materno Fetal (2025)",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Instituto Peruano de Medicina y Cirugía Materno Fetal, UNMSM y USMP"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "diploma",
+      "name": "Diplomado Universitario en Medicina Materno Fetal (2022)",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Universidad Nacional de Tucumán, Argentina"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "diploma",
+      "name": "Diplomado en Ecocardiografía Fetal Avanzada (2021)",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Fundación Internacional de Medicina Materno Fetal"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "diploma",
+      "name": "Diplomado en Endocrinología Ginecológica y Reproductiva (2021)",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Unisanitas, Colombia"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "diploma",
+      "name": "Diplomado y certificación internacional en Colposcopia (2020)",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Sociedad de Obstetricia y Ginecología de Venezuela"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "diploma",
+      "name": "Especialización en Ecografía (2019)",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Universidad Nacional de Trujillo"
+      }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "credentialCategory": "degree",
+      "name": "Especialista en Obstetricia y Ginecología (2017)",
+      "recognizedBy": {
+        "@type": "Organization",
+        "name": "Universidad del Zulia, Venezuela"
+      }
+    }
+  ],
   "availableService": [
-    { "@type": "MedicalTest", "name": "Cribado del primer trimestre (ecografía 11-13 semanas)" },
-    { "@type": "MedicalTest", "name": "Medicion de translucencia nucal" },
-    { "@type": "MedicalTest", "name": "Cribado de preeclampsia del primer trimestre" },
-    { "@type": "MedicalProcedure", "name": "Ecografia morfologica de medicina fetal" },
-    { "@type": "MedicalProcedure", "name": "Ecografia Doppler fetal" },
-    { "@type": "MedicalProcedure", "name": "Ecografia ginecologica avanzada" },
-    { "@type": "MedicalProcedure", "name": "Mapeo de endometriosis por ecografia" },
-    { "@type": "MedicalProcedure", "name": "Control de embarazo de alto riesgo" }
-  ]
+    {
+      "@type": "MedicalTest",
+      "name": "Cribado del primer trimestre (ecografía 11-13 semanas)"
+    },
+    {
+      "@type": "MedicalTest",
+      "name": "Medicion de translucencia nucal"
+    },
+    {
+      "@type": "MedicalTest",
+      "name": "Cribado de preeclampsia del primer trimestre"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Ecografia morfologica de medicina fetal"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Ecografia Doppler fetal"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Ecografia ginecologica avanzada"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Mapeo de endometriosis por ecografia"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Control de embarazo de alto riesgo"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Ecocardiografía fetal"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Consulta de fertilidad y seguimiento folicular"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "HyCoSy (permeabilidad de trompas)"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Histerosonografía"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Consulta ginecológica"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Papanicolaou y colposcopia"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Ecografía mamaria"
+    },
+    {
+      "@type": "MedicalProcedure",
+      "name": "Cirugía ginecológica"
+    }
+  ],
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "CMP",
+      "name": "Colegio Médico del Perú",
+      "value": "82988"
+    },
+    {
+      "@type": "PropertyValue",
+      "propertyID": "RNE",
+      "name": "Registro Nacional de Especialistas",
+      "value": "34930"
+    }
+  ],
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+51940828428",
+      "contactType": "citas",
+      "availableLanguage": "es"
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+51970472115",
+      "contactType": "citas",
+      "availableLanguage": "es"
+    }
+  ],
+  "memberOf": {
+    "@type": "Organization",
+    "name": "International Society of Ultrasound in Obstetrics and Gynecology (ISUOG)",
+    "url": "https://www.isuog.org"
+  }
 }
 </script>
 
@@ -596,12 +773,86 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "¿Qué es la ecografía 11–13 semanas y para qué sirve?", "acceptedAnswer": { "@type": "Answer", "text": "Es la ecografía del primer trimestre que se realiza entre las semanas 11 y 13+6 de embarazo. Permite evaluar tempranamente la anatomía del bebé, medir la translucencia nucal y, combinada con tus datos y marcadores, estimar el riesgo de condiciones cromosómicas como el síndrome de Down y el riesgo de preeclampsia. Es la base del control prenatal moderno." } },
-    { "@type": "Question", "name": "¿Qué es la translucencia nucal?", "acceptedAnswer": { "@type": "Answer", "text": "Es la medición ecográfica del líquido acumulado detrás del cuello del bebé durante el primer trimestre. Cuando este valor está aumentado puede asociarse a condiciones cromosómicas o cardíacas, por lo que es un marcador clave del cribado. Para ser fiable, debe medirla un profesional certificado por la FMF." } },
-    { "@type": "Question", "name": "¿Cómo se hace el cribado de preeclampsia en el primer trimestre?", "acceptedAnswer": { "@type": "Answer", "text": "Se combina tu historia clínica, la presión arterial, el Doppler de las arterias uterinas y marcadores bioquímicos para estimar el riesgo de desarrollar preeclampsia más adelante en el embarazo. Identificarlo a tiempo permite iniciar medidas preventivas y un seguimiento más estrecho. Se utiliza el algoritmo y el software oficial de la FMF para este cálculo." } },
-    { "@type": "Question", "name": "¿Qué ventaja tiene usar el software de la FMF para el cálculo de riesgo?", "acceptedAnswer": { "@type": "Answer", "text": "El software de la Fetal Medicine Foundation aplica algoritmos validados con estudios internacionales en cientos de miles de embarazos. Esto da un resultado estandarizado, reproducible y confiable, en lugar de una estimación subjetiva. Solo pueden usarlo profesionales certificados y auditados por la FMF." } },
-    { "@type": "Question", "name": "¿Qué es la ecografía ginecológica avanzada?", "acceptedAnswer": { "@type": "Answer", "text": "Es un estudio ecográfico detallado del útero, los ovarios y la pelvis, más completo que una ecografía de rutina. Permite evaluar con precisión miomas, quistes, pólipos, adenomiosis y otras alteraciones, siguiendo protocolos sistemáticos. Es útil tanto para el diagnóstico como para planificar el tratamiento." } },
-    { "@type": "Question", "name": "¿Qué es el mapeo de endometriosis por ecografía?", "acceptedAnswer": { "@type": "Answer", "text": "Es una ecografía especializada que localiza y mapea de forma sistemática las lesiones de endometriosis en la pelvis, incluida la endometriosis profunda. Este mapa detallado ayuda al equipo médico a decidir el mejor tratamiento y, si se requiere cirugía, a planificarla con mayor seguridad." } }
+    {
+      "@type": "Question",
+      "name": "¿Qué es la ecografía 11–13 semanas y para qué sirve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es la ecografía del primer trimestre que se realiza entre las semanas 11 y 13+6 de embarazo. Permite evaluar tempranamente la anatomía del bebé, medir la translucencia nucal y, combinada con tus datos y marcadores, estimar el riesgo de condiciones cromosómicas como el síndrome de Down y el riesgo de preeclampsia. Es la base del control prenatal moderno."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es la translucencia nucal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es la medición ecográfica del líquido acumulado detrás del cuello del bebé durante el primer trimestre. Cuando este valor está aumentado puede asociarse a condiciones cromosómicas o cardíacas, por lo que es un marcador clave del cribado. Para ser fiable, debe medirla un profesional certificado por la FMF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo se hace el cribado de preeclampsia en el primer trimestre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Se combina tu historia clínica, la presión arterial, el Doppler de las arterias uterinas y marcadores bioquímicos para estimar el riesgo de desarrollar preeclampsia más adelante en el embarazo. Identificarlo a tiempo permite iniciar medidas preventivas y un seguimiento más estrecho. Se utiliza el algoritmo y el software oficial de la FMF para este cálculo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué ventaja tiene usar el software de la FMF para el cálculo de riesgo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El software de la Fetal Medicine Foundation aplica algoritmos validados con estudios internacionales en cientos de miles de embarazos. Esto da un resultado estandarizado, reproducible y confiable, en lugar de una estimación subjetiva. Solo pueden usarlo profesionales certificados y auditados por la FMF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es la ecografía ginecológica avanzada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es un estudio ecográfico detallado del útero, los ovarios y la pelvis, más completo que una ecografía de rutina. Permite evaluar con precisión miomas, quistes, pólipos, adenomiosis y otras alteraciones, siguiendo protocolos sistemáticos. Es útil tanto para el diagnóstico como para planificar el tratamiento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es el mapeo de endometriosis por ecografía?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es una ecografía especializada que localiza y mapea de forma sistemática las lesiones de endometriosis en la pelvis, incluida la endometriosis profunda. Este mapa detallado ayuda al equipo médico a decidir el mejor tratamiento y, si se requiere cirugía, a planificarla con mayor seguridad."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuándo conviene una consulta de fertilidad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Si llevas 12 meses buscando un embarazo con relaciones regulares y sin protección, o 6 meses si tienes 35 años o más. Conviene consultar antes si tus ciclos son irregulares, si tienes endometriosis o si pasas de los 40 años."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es la HyCoSy y para qué sirve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es una ecografía con contraste que evalúa si las trompas están abiertas, sin usar radiación. Se realiza entre el día 6 y el 11 del ciclo. Conoce cómo se hace y cómo prepararte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo funciona el abono para reservar mi cita?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Al reservar eliges el servicio, el día y la hora, y pagas un abono con Yape o Plin. También puede pagarlo un familiar con el enlace de tu cita. El resto se paga el día de la atención. Si no subes el comprobante dentro del plazo indicado, la cita se cancela y la hora queda libre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo reprogramar mi cita?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, una sola vez y para el mismo servicio, desde el enlace de tu cita. Tu abono pasa a la nueva hora. Te recomiendo hacerlo con anticipación."
+      }
+    }
   ]
 }
 </script>
